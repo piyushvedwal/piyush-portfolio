@@ -17,6 +17,7 @@
     "minimum-cost-to-divide-array-into-subarrays",
     "valid-anagram",
     "sort-array-by-parity",
-    "sqrtx"
+    "sqrtx",
+    "odd-even-linked-list"
   ]
 }
