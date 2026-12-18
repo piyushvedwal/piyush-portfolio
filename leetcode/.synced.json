@@ -19,6 +19,7 @@
     "sort-array-by-parity",
     "sqrtx",
     "odd-even-linked-list",
-    "fruit-into-baskets"
+    "fruit-into-baskets",
+    "duplicate-zeros"
   ]
 }
