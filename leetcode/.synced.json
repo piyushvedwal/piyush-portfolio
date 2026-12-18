@@ -13,6 +13,7 @@
     "number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold",
     "reverse-string",
     "squares-of-a-sorted-array",
-    "two-sum-ii-input-array-is-sorted"
+    "two-sum-ii-input-array-is-sorted",
+    "minimum-cost-to-divide-array-into-subarrays"
   ]
 }
