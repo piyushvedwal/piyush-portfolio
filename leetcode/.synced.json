@@ -15,6 +15,7 @@
     "squares-of-a-sorted-array",
     "two-sum-ii-input-array-is-sorted",
     "minimum-cost-to-divide-array-into-subarrays",
-    "valid-anagram"
+    "valid-anagram",
+    "sort-array-by-parity"
   ]
 }
