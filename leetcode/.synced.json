@@ -18,6 +18,7 @@
     "valid-anagram",
     "sort-array-by-parity",
     "sqrtx",
-    "odd-even-linked-list"
+    "odd-even-linked-list",
+    "fruit-into-baskets"
   ]
 }
