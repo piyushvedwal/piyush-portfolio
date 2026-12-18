@@ -1,0 +1,18 @@
+{
+  "since": 1797552000,
+  "slugs": [
+    "backspace-string-compare",
+    "best-time-to-buy-and-sell-stock",
+    "binary-subarrays-with-sum",
+    "find-all-anagrams-in-a-string",
+    "find-all-groups-of-farmland",
+    "implement-queue-using-stacks",
+    "longest-arithmetic-sequence-after-changing-at-most-one-element",
+    "longest-non-decreasing-subarray-after-replacing-at-most-one-element",
+    "next-greater-element-i",
+    "number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold",
+    "reverse-string",
+    "squares-of-a-sorted-array",
+    "two-sum-ii-input-array-is-sorted"
+  ]
+}

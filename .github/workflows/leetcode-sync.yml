@@ -1,0 +1,33 @@
+name: LeetCode to GitHub
+
+# Every ~10 minutes: look for newly accepted LeetCode problems and commit one file per problem.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: leetcode-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Commit new problems
+        env:
+          GIT_AUTHOR_NAME: Piyush Vedwal
+          # GitHub no-reply address of the account, so commits count on the contribution graph
+          GIT_AUTHOR_EMAIL: 94591026+piyushvedwal@users.noreply.github.com
+        run: node scripts/sync-leetcode.mjs
+      - name: Push
+        run: |
+          if [ -n "$(git log origin/${GITHUB_REF_NAME}..HEAD --oneline)" ]; then
+            git push
+          else
+            echo "Nothing to push."
+          fi
