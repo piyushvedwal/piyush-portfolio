@@ -16,6 +16,7 @@
     "two-sum-ii-input-array-is-sorted",
     "minimum-cost-to-divide-array-into-subarrays",
     "valid-anagram",
-    "sort-array-by-parity"
+    "sort-array-by-parity",
+    "sqrtx"
   ]
 }
