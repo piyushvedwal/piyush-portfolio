@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@200..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f0e0d;--bg2:#181614;--line:#2c2926;--text:#efeadf;--mute:#9a948a;--acc:#b9a6ff;--acc-text:#b9a6ff;--acc-ink:#14110f;
+:root{--bg:#0f0e0d;--bg2:#181614;--line:#2c2926;--text:#efeadf;--mute:#9a948a;--acc:#ff8a7a;--acc-text:#ff8a7a;--acc-ink:#14110f;
   --disp:'Bricolage Grotesque',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
-[data-theme=light]{--bg:#ffffff;--bg2:#f6f4fc;--line:#e6e3ef;--text:#0e0c14;--mute:#625f73;--acc:#b9a6ff;--acc-text:#5a3fd0;--acc-ink:#14110f}
+[data-theme=light]{--bg:#ffffff;--bg2:#f8f5f3;--line:#ebe5e2;--text:#0e0c14;--mute:#69635f;--acc:#ff8a7a;--acc-text:#d03f2c;--acc-ink:#14110f}
 [data-theme=light] body::after{opacity:0}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-padding-top:20px}
@@ -599,7 +599,7 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttri
   const lum=a=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(a[0])+.7152*f(a[1])+.0722*f(a[2])};
   const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
   const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
-  const AC=['#b9a6ff','#ff8a7a','#ffb347','#f4d03f','#7ee0b0','#5fc8ff','#ff9ecb','#c8ff3d'];
+  const AC=['#ff8a7a','#ffb347','#f4d03f','#7ee0b0','#5fc8ff','#ff9ecb','#c8ff3d'];
   const BG=['#0f0e0d','#0b1220','#1b1026','#0f1a14','#ffffff','#fff6e5','#eaf3ff','#fde8f0'];
   let S={acc:null,bg:null};
   try{const v=JSON.parse(sessionStorage.getItem('visitor-colors')||'null');if(v)S=v}catch(e){}
@@ -607,7 +607,7 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttri
   const VARS=['--bg','--bg2','--line','--text','--mute'];
   function apply(){
     const st=root.style;
-    if(S.bg){const b=h2r(S.bg),t=lum(b)>.4?[14,12,20]:[244,241,255];
+    if(S.bg){const b=h2r(S.bg),t=lum(b)>.4?[14,12,20]:[244,241,236];
       st.setProperty('--bg',S.bg);st.setProperty('--bg2',r2h(mix(b,t,.06)));st.setProperty('--line',r2h(mix(b,t,.16)));
       st.setProperty('--text',r2h(t));st.setProperty('--mute',r2h(mix(b,t,.62)))}
     else VARS.forEach(v=>st.removeProperty(v));
