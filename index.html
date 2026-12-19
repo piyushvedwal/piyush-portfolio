@@ -36,8 +36,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 nav a,nav button{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
 nav .r{display:flex;gap:22px;align-items:center}
 nav .brand{display:flex;align-items:center;gap:14px;text-transform:none;letter-spacing:0}
-nav .lg{font:800 26px/1 var(--disp);letter-spacing:-.04em;display:inline-flex;align-items:baseline}
-nav .lg i{font:500 20px/1 var(--mono);font-style:normal;color:var(--acc-text);letter-spacing:0;margin:0 1px}
+nav .lg{font:400 24px/1 var(--mono);display:inline-flex;align-items:baseline;gap:.35em;color:var(--text);letter-spacing:-.02em}
+nav .lg i{font-style:normal;font-weight:300;color:var(--acc-text)}
+nav .lg b{font:800 26px/1 var(--disp);letter-spacing:-.04em}
 nav .sg{width:84px;height:29px;background:var(--text);-webkit-mask:url(assets/signature.webp) center/contain no-repeat;mask:url(assets/signature.webp) center/contain no-repeat}
 #cbtn{display:flex;align-items:center;padding:4px}
 #cbtn i{width:16px;height:16px;border-radius:50%;background:var(--acc);border:2px solid var(--text);display:block;transition:transform .2s}
@@ -231,7 +232,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
 <div id="bar"></div><div id="cur"><span>View</span></div><div id="toast" role="status" aria-live="polite"></div>
 
 <nav>
-  <a href="#home" class="brand" aria-label="Piyush Vedwal, home"><span class="lg"><i>&lt;</i>V<i>/&gt;</i></span><span class="sg" aria-hidden="true"></span></a>
+  <a href="#home" class="brand" aria-label="Piyush Vedwal, home"><span class="lg"><i>&lt;</i><b>/&gt;V</b><i>&gt;</i></span><span class="sg" aria-hidden="true"></span></a>
   <div class="r"><a class="hide" href="#work">Work</a><a class="hide" href="#about">About</a><a class="hide" href="#contact">Contact</a>
     <button id="theme" aria-label="Switch between light and dark theme"></button><button id="cbtn" aria-label="Change colors" title="Change colors" aria-expanded="false"><i></i></button><button id="palBtn" aria-label="Open command palette">Menu</button></div>
 </nav>
