@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -416,7 +416,7 @@ const rev=$('#rev');rev.innerHTML=rev.textContent.split(' ').map(w=>`<span>${esc
 /* ---------- theme / toast / copy ---------- */
 function setTheme(t){document.documentElement.dataset.theme=t;store('theme',t);$('#theme').textContent=t==='dark'?'☾ Dark':'☀ Light'}
 $('#theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
-setTheme(store('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
+setTheme('light'); /* always open in light mode */
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
 async function copyEmail(){try{await navigator.clipboard.writeText(EMAIL);toast('Email copied to clipboard')}catch(e){toast(EMAIL)}}
 $$('[data-copy]').forEach(b=>b.onclick=copyEmail);
