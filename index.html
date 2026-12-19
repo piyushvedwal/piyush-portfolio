@@ -509,7 +509,7 @@ $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundin
       const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!j||!j.days||!j.days.length)throw 0;
       live=true;const total=render(j.days);
       if(lastTotal!==null&&total>lastTotal){const d=total-lastTotal,b=$('#ghTot');b.classList.add('bump');setTimeout(()=>b.classList.remove('bump'),2500);
-        clearTimeout(noteTimer);note.textContent='+'+d+' commit'+(d>1?'s':'')+' just landed';noteTimer=setTimeout(stamp,8000)}else stamp();
+        stamp()}else stamp();
       lastTotal=total
     }catch(e){live=false;stamp()}
   }
