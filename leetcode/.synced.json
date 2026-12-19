@@ -21,6 +21,7 @@
     "odd-even-linked-list",
     "fruit-into-baskets",
     "duplicate-zeros",
-    "check-if-string-is-a-prefix-of-array"
+    "check-if-string-is-a-prefix-of-array",
+    "intersection-of-two-linked-lists"
   ]
 }
