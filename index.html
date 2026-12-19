@@ -124,6 +124,12 @@ h2.big em{font-style:normal;color:var(--acc-text)}
 /* contact */
 .contact{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding-block:120px 30px}
 .contact{background:var(--acc);color:var(--acc-ink)}
+/* heading, email and links sit together in the middle; only the footer goes to the bottom */
+.contact>div:last-child{display:contents}
+.contact>div:first-child{margin-top:auto;margin-bottom:clamp(40px,7vh,84px)}
+.contact>div:first-child h2{margin-bottom:0!important}
+.contact .cl{margin-bottom:auto}
+.contact footer{margin-top:48px}
 .contact .acc,.contact footer{color:color-mix(in srgb,var(--acc-ink) 65%,transparent)}
 .contact h2.big em{color:var(--acc-ink);text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.1em}
 .contact .pill{border-color:var(--acc-ink);color:var(--acc-ink)}
