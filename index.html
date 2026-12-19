@@ -478,13 +478,13 @@ $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundin
   }
 
   function setNote(txt,hold){clearTimeout(noteTimer);note.textContent=txt;if(hold)noteTimer=setTimeout(stamp,hold)}
-  function stamp(){note.textContent=state.live?'Live from LeetCode · synced '+new Date().toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'}):'Snapshot · 18 Dec 2026 (live sync unavailable)'}
+  function stamp(){note.textContent=state.off?'Offline · showing the last data this device saw':state.live?'Live from LeetCode · synced '+new Date().toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'}):'Snapshot · 18 Dec 2026 (live sync unavailable)'}
 
   async function sync(){
     try{
-      const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!j||typeof j.solved!=='number')throw 0;
+      const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!j||typeof j.solved!=='number')throw 0;const off=!!r.headers.get('x-sw-cache');
       const gained=lastSolved!==null?j.solved-lastSolved:0;
-      state={cal:j.calendar||{},solved:j.solved,e:j.easy,m:j.medium,h:j.hard,live:true};lastSolved=j.solved;
+      state={cal:j.calendar||{},solved:j.solved,e:j.easy,m:j.medium,h:j.hard,live:true,off};lastSolved=j.solved;
       render();
       if(gained>0){const sb=$('#lcSolved');sb.classList.add('bump');setTimeout(()=>sb.classList.remove('bump'),2500);
         setNote('+'+gained+' problem'+(gained>1?'s':'')+' solved just now',8000)}else stamp();
@@ -507,7 +507,7 @@ $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundin
 (function(){
   const API='/api/github',DAY=86400000,POLL=60000;
   const cells=$('#ghCells'),mon=$('#ghMon'),note=$('#ghNote'),tip=$('#tip');
-  let live=false,built='',noteTimer=0,lastTotal=null,cache=null;
+  let live=false,off=false,built='',noteTimer=0,lastTotal=null,cache=null;
   matchMedia('(max-width:640px)').addEventListener('change',()=>{if(cache){built='';render(cache)}});
   const lvOf=n=>n===0?0:n<=1?1:n<=3?2:n<=6?3:4;
   const nice=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
@@ -541,12 +541,12 @@ $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundin
     $('#ghTot').textContent=total;$('#ghAct').textContent=act;$('#ghCur').textContent=cur;$('#ghBest').textContent=best;
     return total
   }
-  const stamp=()=>{note.textContent=live?'Live from GitHub · synced '+new Date().toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'}):'GitHub data unavailable right now'};
+  const stamp=()=>{note.textContent=off?'Offline · showing the last data this device saw':live?'Live from GitHub · synced '+new Date().toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'}):'GitHub data unavailable right now'};
 
   async function sync(){
     try{
       const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!j||!j.days||!j.days.length)throw 0;
-      live=true;const total=render(j.days);
+      live=true;off=!!r.headers.get('x-sw-cache');const total=render(j.days);
       if(lastTotal!==null&&total>lastTotal){const d=total-lastTotal,b=$('#ghTot');b.classList.add('bump');setTimeout(()=>b.classList.remove('bump'),2500);
         stamp()}else stamp();
       lastTotal=total
@@ -660,6 +660,7 @@ addEventListener('keydown',e=>{
  if(!$('#pal').classList.contains('open'))return;
  if(e.key==='Escape')closePal();else if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(list.length-1,sel+1);render()}
  else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);render()}else if(e.key==='Enter'){e.preventDefault();run(sel)}});
+if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}
 </script>
 </body>
 </html>
