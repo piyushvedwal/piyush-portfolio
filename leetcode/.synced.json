@@ -20,6 +20,7 @@
     "sqrtx",
     "odd-even-linked-list",
     "fruit-into-baskets",
-    "duplicate-zeros"
+    "duplicate-zeros",
+    "check-if-string-is-a-prefix-of-array"
   ]
 }
