@@ -33,12 +33,11 @@ body.ready #pre{transform:translateY(-100%)}
 
 /* nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,4vw,56px);background:var(--bg);color:var(--text);border-bottom:1px solid var(--line);transition:background .3s,color .3s,border-color .3s}
-nav a,nav button{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+nav a,nav button{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
 nav .r{display:flex;gap:22px;align-items:center}
 #cbtn{display:flex;align-items:center;padding:4px}
 #cbtn i{width:16px;height:16px;border-radius:50%;background:var(--acc);border:2px solid var(--text);display:block;transition:transform .2s}
 #cbtn:hover i{transform:scale(1.2)}
-nav kbd{border:1px solid currentColor;border-radius:4px;padding:1px 6px;margin-left:6px;opacity:.7}
 #bar{position:fixed;left:0;top:0;height:3px;width:0;background:var(--acc);z-index:110}
 
 /* cursor */
@@ -218,6 +217,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
   .row2{grid-template-columns:1fr;gap:8px}.it{grid-template-columns:90px 1fr}.it a{grid-column:2}
   nav .hide{display:none}
 }
+@media (max-width:640px){nav{padding-left:16px;padding-right:16px}nav a,nav button{letter-spacing:.08em}nav .r{gap:14px}.hm{--s:34px;--g:6px}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}#pre{display:none}.name .ch{transform:none}}
 </style>
 </head>
@@ -228,7 +228,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
 <nav>
   <a href="#home">P. Vedwal ©2026</a>
   <div class="r"><a class="hide" href="#work">Work</a><a class="hide" href="#about">About</a><a class="hide" href="#contact">Contact</a>
-    <button id="theme" aria-label="Switch between light and dark theme"></button><button id="cbtn" aria-label="Change colors" title="Change colors" aria-expanded="false"><i></i></button><button id="palBtn" aria-label="Open command palette">Menu<kbd id="kbd">⌘K</kbd></button></div>
+    <button id="theme" aria-label="Switch between light and dark theme"></button><button id="cbtn" aria-label="Change colors" title="Change colors" aria-expanded="false"><i></i></button><button id="palBtn" aria-label="Open command palette">Menu</button></div>
 </nav>
 
 <header class="hero pad" id="home">
@@ -339,7 +339,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
   <div><div class="mono acc">( 06 ) Contact</div><h2 class="big vel" style="margin:20px 0 40px">Let's build<br>something <em>together.</em></h2></div>
   <div>
     <a class="mail" id="mail" href="#contact"></a>
-    <div class="cl"><button class="pill fill mag" data-copy>Copy email</button>
+    <div class="cl"><button class="pill fill mag" data-copy>Copy email</button><span style="flex-basis:100%;height:0"></span>
       <a class="pill ic mag" href="https://www.linkedin.com/in/piyush-vedwal/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
       <a class="pill ic mag" href="https://github.com/piyushvedwal" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
       <a class="pill ic mag" href="https://leetcode.com/u/piyushvedwal/" target="_blank" rel="noopener" aria-label="LeetCode" title="LeetCode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.2 3.2 4.4 15a3.2 3.2 0 0 0 0 4.5l.1.1a3.2 3.2 0 0 0 4.5 0l3-3"/><path d="M8.6 10.6 12 7.2"/><path d="M12.8 12.6h8"/></svg></a>
@@ -434,25 +434,28 @@ $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundin
   const API='/api/leetcode',DAY=86400000,POLL=60000;
   const cells=$('#hmCells'),mon=$('#hmMon'),note=$('#lcNote'),tip=$('#tip');
   let state={cal:SNAP,solved:94,e:40,m:48,h:6,live:false},builtFor=null,lastSolved=null,noteTimer=0;
+  const mob=()=>matchMedia('(max-width:640px)').matches;
   const utcToday=()=>{const n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())};
   const lvOf=n=>n===0?0:n<=1?1:n<=3?2:n<=6?3:4;
   const label=(n,t)=>(n?n+' submission'+(n>1?'s':''):'No submissions')+' · '+new Date(t).toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
   const counts=cal=>{const c={};Object.entries(cal).forEach(([t,n])=>c[Math.floor(+t*1000/DAY)]=n);return c};
 
   function build(today){
+    const M=mob(),nd=new Date(today),ms=Date.UTC(nd.getUTCFullYear(),nd.getUTCMonth(),1),mname=new Date(ms).toLocaleString('en',{month:'long',timeZone:'UTC'});
     const start0=today-364*DAY,start=start0-new Date(start0).getUTCDay()*DAY;
-    const nW=Math.ceil((today-start)/DAY/7)+1;let html='',monHTML='',lastM=-1;
+    const nW=Math.ceil((today-start)/DAY/7)+1;let html='',monHTML='',lastM=-1,first=true;
     for(let w=0;w<nW;w++){
+      if(M&&start+(w*7+6)*DAY<ms)continue;
       const wd=new Date(start+w*7*DAY),m=wd.getUTCMonth();
-      monHTML+=`<span>${m!==lastM&&wd.getUTCDate()<=7?wd.toLocaleString('en',{month:'short',timeZone:'UTC'}):''}</span>`;if(wd.getUTCDate()<=7)lastM=m;
-      for(let r=0;r<7;r++){const t=start+(w*7+r)*DAY,fut=t>today||t<start0;
+      monHTML+=M?`<span>${first?mname:''}</span>`:`<span>${m!==lastM&&wd.getUTCDate()<=7?wd.toLocaleString('en',{month:'short',timeZone:'UTC'}):''}</span>`;first=false;if(wd.getUTCDate()<=7)lastM=m;
+      for(let r=0;r<7;r++){const t=start+(w*7+r)*DAY,fut=t>today||t<start0||(M&&t<ms);
         html+=`<i class="d l0${fut?' f':''}" style="--c:${w}" data-k="${Math.floor(t/DAY)}" data-t=""></i>`}}
-    cells.innerHTML=html;mon.innerHTML=monHTML;builtFor=today;return start0
+    cells.innerHTML=html;mon.innerHTML=monHTML;builtFor=today+(M?'m':'');return start0
   }
 
   function render(){
     const today=utcToday(),start0=today-364*DAY;
-    if(builtFor!==today)build(today);
+    if(builtFor!==today+(mob()?'m':''))build(today);
     const cnt=counts(state.cal);
     cells.querySelectorAll('.d').forEach(el=>{const k=+el.dataset.k,n=cnt[k]||0;
       el.className='d l'+lvOf(n)+(el.classList.contains('f')?' f':'');el.dataset.t=label(n,k*DAY)});
@@ -481,6 +484,7 @@ $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundin
     }catch(e){state.live=false;stamp()}
   }
 
+  matchMedia('(max-width:640px)').addEventListener('change',()=>{builtFor=null;render()});
   render();stamp();sync();
   setInterval(()=>{if(!document.hidden)sync()},POLL);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
@@ -496,7 +500,8 @@ $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundin
 (function(){
   const API='/api/github',DAY=86400000,POLL=60000;
   const cells=$('#ghCells'),mon=$('#ghMon'),note=$('#ghNote'),tip=$('#tip');
-  let live=false,built='',noteTimer=0,lastTotal=null;
+  let live=false,built='',noteTimer=0,lastTotal=null,cache=null;
+  matchMedia('(max-width:640px)').addEventListener('change',()=>{if(cache){built='';render(cache)}});
   const lvOf=n=>n===0?0:n<=1?1:n<=3?2:n<=6?3:4;
   const nice=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
   const lab=(n,d)=>(n?n+' contribution'+(n>1?'s':''):'No contributions')+' · '+nice(d);
@@ -505,18 +510,21 @@ $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundin
   function build(first,last){
     /* first is a Sunday; columns are weeks; cells after `last` stay hidden */
     const f0=Date.parse(first+'T00:00:00Z'),l0=Date.parse(last+'T00:00:00Z');
-    const nW=Math.ceil(((l0-f0)/DAY+1)/7);let html='',monHTML='',lastM=-1;
+    const M=window.matchMedia('(max-width:640px)').matches,ld=new Date(l0),ms=Date.UTC(ld.getUTCFullYear(),ld.getUTCMonth(),1),mname=new Date(ms).toLocaleString('en',{month:'long',timeZone:'UTC'});
+    const nW=Math.ceil(((l0-f0)/DAY+1)/7);let html='',monHTML='',lastM=-1,firstW=true;
     for(let w=0;w<nW;w++){
+      if(M&&f0+(w*7+6)*DAY<ms)continue;
       const wd=new Date(f0+w*7*DAY),m=wd.getUTCMonth();
-      monHTML+=`<span>${m!==lastM&&wd.getUTCDate()<=7?wd.toLocaleString('en',{month:'short',timeZone:'UTC'}):''}</span>`;if(wd.getUTCDate()<=7)lastM=m;
+      monHTML+=M?`<span>${firstW?mname:''}</span>`:`<span>${m!==lastM&&wd.getUTCDate()<=7?wd.toLocaleString('en',{month:'short',timeZone:'UTC'}):''}</span>`;firstW=false;if(wd.getUTCDate()<=7)lastM=m;
       for(let r=0;r<7;r++){const t=f0+(w*7+r)*DAY;
-        html+=`<i class="d l0${t>l0?' f':''}" style="--c:${w}" data-d="${iso(t)}" data-t=""></i>`}}
-    cells.innerHTML=html;mon.innerHTML=monHTML;built=first+last
+        html+=`<i class="d l0${t>l0||(M&&t<ms)?' f':''}" style="--c:${w}" data-d="${iso(t)}" data-t=""></i>`}}
+    cells.innerHTML=html;mon.innerHTML=monHTML;built=first+last+(M?'m':'')
   }
 
   function render(days){
     const first=days[0].date,last=days[days.length-1].date;
-    if(built!==first+last)build(first,last);
+    cache=days;
+    if(built!==first+last+(window.matchMedia('(max-width:640px)').matches?'m':''))build(first,last);
     const by={};days.forEach(d=>by[d.date]=d.count);
     cells.querySelectorAll('.d').forEach(el=>{const n=by[el.dataset.d]||0;
       el.className='d l'+lvOf(n)+(el.classList.contains('f')?' f':'');el.dataset.t=lab(n,el.dataset.d)});
@@ -626,7 +634,7 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttri
 })();
 
 /* ---------- command palette ---------- */
-const isMac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);$('#kbd').textContent=isMac?'⌘K':'Ctrl K';
+const isMac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
 const go=id=>()=>$(id).scrollIntoView({behavior:RM?'auto':'smooth'}),ext=u=>()=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
 const CMDS=[['Go to Work','Navigate',go('#work')],['Go to About','Navigate',go('#about')],['Go to Skills','Navigate',go('#skills')],['Go to Consistency','Navigate',go('#consistency')],['Go to Journey','Navigate',go('#journey')],['Go to Contact','Navigate',go('#contact')],
  ['Toggle light / dark theme','Action',()=>$('#theme').click()],['Copy email address','Action',copyEmail],['Change colors (only for you, this tab)','Action',()=>window.__openColors()],
