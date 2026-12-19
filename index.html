@@ -43,6 +43,11 @@ nav kbd{border:1px solid currentColor;border-radius:4px;padding:1px 6px;margin-l
 #cur.big{width:92px;height:92px}#cur span{opacity:0;transition:.2s}#cur.big span{opacity:1}
 @media (hover:none){#cur{display:none}}
 @media (hover:hover){body.cc,body.cc a,body.cc button{cursor:none}}
+/* inside the menu and the colour panel use the normal system cursor instead of the custom dot */
+body.cc #pal,body.cc #pal *,body.cc #cp,body.cc #cp *{cursor:auto}
+body.cc #pal button,body.cc #cp button,body.cc #cp label,body.cc #cp input{cursor:pointer}
+body.cc #pal #q{cursor:text}
+body:has(#pal.open) #cur,body:has(#cp:not([hidden]):hover) #cur{opacity:0!important}
 
 /* hero */
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:110px 50px;position:relative}
