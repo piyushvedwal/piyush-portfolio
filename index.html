@@ -35,6 +35,9 @@ body.ready #pre{transform:translateY(-100%)}
 nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,4vw,56px);background:var(--bg);color:var(--text);border-bottom:1px solid var(--line);transition:background .3s,color .3s,border-color .3s}
 nav a,nav button{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
 nav .r{display:flex;gap:22px;align-items:center}
+#cbtn{display:flex;align-items:center;padding:4px}
+#cbtn i{width:16px;height:16px;border-radius:50%;background:var(--acc);border:2px solid var(--text);display:block;transition:transform .2s}
+#cbtn:hover i{transform:scale(1.2)}
 nav kbd{border:1px solid currentColor;border-radius:4px;padding:1px 6px;margin-left:6px;opacity:.7}
 #bar{position:fixed;left:0;top:0;height:3px;width:0;background:var(--acc);z-index:110}
 
@@ -225,7 +228,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
 <nav>
   <a href="#home">P. Vedwal ©2026</a>
   <div class="r"><a class="hide" href="#work">Work</a><a class="hide" href="#about">About</a><a class="hide" href="#contact">Contact</a>
-    <button id="theme" aria-label="Switch between light and dark theme"></button><button id="palBtn" aria-label="Open command palette">Menu<kbd id="kbd">⌘K</kbd></button></div>
+    <button id="theme" aria-label="Switch between light and dark theme"></button><button id="cbtn" aria-label="Change colors" title="Change colors" aria-expanded="false"><i></i></button><button id="palBtn" aria-label="Open command palette">Menu<kbd id="kbd">⌘K</kbd></button></div>
 </nav>
 
 <header class="hero pad" id="home">
@@ -611,13 +614,14 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttri
     el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(key==='a')S.acc=b.dataset.c===AC[0]?null:b.dataset.c;else S.bg=b.dataset.c===BG[0]&&root.dataset.theme==='dark'?null:b.dataset.c;apply()});
     $('input',el).addEventListener('input',e=>{if(key==='a')S.acc=e.target.value;else S.bg=e.target.value;apply()})}
   build('#swA',AC,'a');build('#swB',BG,'b');
-  const open=o=>{$('#cp').hidden=!o;$('#palBtn').setAttribute('aria-expanded',o&&true)};
+  const open=o=>{$('#cp').hidden=!o;$('#cbtn').setAttribute('aria-expanded',!!o);$('#palBtn').setAttribute('aria-expanded',o&&true)};
   $('#cr').onclick=()=>{S={acc:null,bg:null};apply()};
-  document.addEventListener('pointerdown',e=>{if(!$('#cp').hidden&&!e.target.closest('#cp,#pal'))open(false)});
+  document.addEventListener('pointerdown',e=>{if(!$('#cp').hidden&&!e.target.closest('#cp,#pal,#cbtn'))open(false)});
   addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
   /* switching light/dark goes back to that theme's own background */
   $('#theme').addEventListener('click',()=>{S.bg=null;apply()});
   window.__openColors=()=>open(true);
+  $('#cbtn').onclick=()=>open($('#cp').hidden);
   apply();
 })();
 
