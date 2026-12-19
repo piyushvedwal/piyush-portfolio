@@ -22,6 +22,7 @@
     "fruit-into-baskets",
     "duplicate-zeros",
     "check-if-string-is-a-prefix-of-array",
-    "intersection-of-two-linked-lists"
+    "intersection-of-two-linked-lists",
+    "contains-duplicate"
   ]
 }
