@@ -174,9 +174,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
 .diff{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:0 0 44px;background:var(--line)}
 .diff i{display:block;height:100%}.diff i:nth-child(1){background:color-mix(in srgb,var(--acc-text) 38%,var(--bg))}.diff i:nth-child(2){background:color-mix(in srgb,var(--acc-text) 70%,var(--bg))}.diff i:nth-child(3){background:var(--acc-text)}
 .dl{display:flex;gap:26px;flex-wrap:wrap;margin:-30px 0 44px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-#cb{position:fixed;left:20px;bottom:20px;z-index:460;display:flex;align-items:center;gap:8px;background:var(--text);color:var(--bg);padding:11px 18px;border-radius:999px;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;box-shadow:0 6px 24px rgba(0,0,0,.25)}
-#cb i{width:12px;height:12px;border-radius:50%;background:var(--acc);display:inline-block;border:2px solid var(--bg)}
-#cp{position:fixed;left:20px;bottom:74px;z-index:460;width:min(320px,calc(100vw - 40px));background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#cp{position:fixed;right:clamp(20px,4vw,56px);top:72px;z-index:460;max-height:calc(100svh - 92px);overflow:auto;width:min(320px,calc(100vw - 40px));background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 #cp[hidden]{display:none}
 #cp h5{font-size:15px;font-weight:600;letter-spacing:-.02em;margin-bottom:12px}
 #cp .lab{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:14px 0 8px}
@@ -343,7 +341,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
   </div>
 </section>
 
-<button id="cb" aria-expanded="false" aria-controls="cp"><i></i>Colors</button>
+
 <div id="cp" hidden role="dialog" aria-label="Customize colors">
   <h5>Make it yours</h5>
   <div class="lab">Accent</div><div class="sw" id="swA"></div>
@@ -608,10 +606,9 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttri
     el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(key==='a')S.acc=b.dataset.c===AC[0]?null:b.dataset.c;else S.bg=b.dataset.c===BG[0]&&root.dataset.theme==='dark'?null:b.dataset.c;apply()});
     $('input',el).addEventListener('input',e=>{if(key==='a')S.acc=e.target.value;else S.bg=e.target.value;apply()})}
   build('#swA',AC,'a');build('#swB',BG,'b');
-  const open=o=>{$('#cp').hidden=!o;$('#cb').setAttribute('aria-expanded',o)};
-  $('#cb').onclick=()=>open($('#cp').hidden);
+  const open=o=>{$('#cp').hidden=!o;$('#palBtn').setAttribute('aria-expanded',o&&true)};
   $('#cr').onclick=()=>{S={acc:null,bg:null};apply()};
-  document.addEventListener('pointerdown',e=>{if(!$('#cp').hidden&&!e.target.closest('#cp,#cb'))open(false)});
+  document.addEventListener('pointerdown',e=>{if(!$('#cp').hidden&&!e.target.closest('#cp,#pal'))open(false)});
   addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
   /* switching light/dark goes back to that theme's own background */
   $('#theme').addEventListener('click',()=>{S.bg=null;apply()});
@@ -623,7 +620,7 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttri
 const isMac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);$('#kbd').textContent=isMac?'⌘K':'Ctrl K';
 const go=id=>()=>$(id).scrollIntoView({behavior:RM?'auto':'smooth'}),ext=u=>()=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
 const CMDS=[['Go to Work','Navigate',go('#work')],['Go to About','Navigate',go('#about')],['Go to Skills','Navigate',go('#skills')],['Go to Consistency','Navigate',go('#consistency')],['Go to Journey','Navigate',go('#journey')],['Go to Contact','Navigate',go('#contact')],
- ['Toggle light / dark theme','Action',()=>$('#theme').click()],['Copy email address','Action',copyEmail],['Customize colors (this tab only)','Action',()=>window.__openColors()],
+ ['Toggle light / dark theme','Action',()=>$('#theme').click()],['Copy email address','Action',copyEmail],['Change colors (only for you, this tab)','Action',()=>window.__openColors()],
  ['Open GitHub','Link',ext('https://github.com/piyushvedwal')],['Open LeetCode profile','Link',ext('https://leetcode.com/u/piyushvedwal/')],['Open LinkedIn','Link',ext('https://www.linkedin.com/in/piyush-vedwal/')],
  ...P.flatMap(p=>[[p.title.split(' ').slice(0,3).join(' ')+'…: live demo','Project '+p.n,ext(p.links[0][1])],[p.title.split(' ').slice(0,3).join(' ')+'…: source','Project '+p.n,ext(p.links[1][1])]])];
 let sel=0,list=[];
