@@ -25,6 +25,7 @@
     "intersection-of-two-linked-lists",
     "contains-duplicate",
     "first-bad-version",
-    "reverse-linked-list-ii"
+    "reverse-linked-list-ii",
+    "longest-repeating-character-replacement"
   ]
 }
