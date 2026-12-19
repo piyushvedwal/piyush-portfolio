@@ -24,6 +24,7 @@
     "check-if-string-is-a-prefix-of-array",
     "intersection-of-two-linked-lists",
     "contains-duplicate",
-    "first-bad-version"
+    "first-bad-version",
+    "reverse-linked-list-ii"
   ]
 }
