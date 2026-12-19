@@ -48,6 +48,12 @@ nav kbd{border:1px solid currentColor;border-radius:4px;padding:1px 6px;margin-l
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:110px 50px;position:relative}
 .meta{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mute);margin-bottom:22px}
 .meta b{color:var(--text);font-weight:500}
+.idrow{--fs:clamp(32px,5vw,76px);display:flex;align-items:center;gap:calc(var(--fs)*.4)}
+.idrow .name{font-size:var(--fs)}
+/* portrait: its background is the site accent, so it follows any colour a visitor picks */
+.av{flex:none;width:calc(var(--fs)*1.95);height:calc(var(--fs)*1.95);border-radius:50%;background:var(--acc);overflow:hidden;transform:scale(.6);opacity:0;transition:transform 1s cubic-bezier(.2,.9,.2,1) .35s,opacity .6s .35s,background .3s}
+.av img{display:block;width:100%;height:100%;object-fit:cover}
+body.ready .av{transform:none;opacity:1}
 .name{font-size:clamp(32px,5vw,76px);line-height:.92;letter-spacing:-.04em;font-weight:800;text-transform:uppercase;display:block;margin-left:-.03em}
 .name .row{display:flex;overflow:hidden;padding-bottom:.06em}
 .name .ch{display:inline-block;font-variation-settings:'wght' 800;transform:translateY(110%);transition:transform 1s cubic-bezier(.2,.9,.2,1);will-change:transform}
@@ -221,7 +227,10 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
 
 <header class="hero pad" id="home">
   <div class="meta mono"><span><span class="dot" style="display:inline-block;margin-right:8px"></span>Open to internships · 2026</span><span>Jaipur, India · <b id="clock">--:--</b></span><span>B.Tech CS &amp; IT · 2028</span></div>
-  <h1 class="name" id="name" aria-label="Piyush Vedwal"><span class="row" aria-hidden="true"></span><span class="row" aria-hidden="true"></span></h1>
+  <div class="idrow">
+    <div class="av"><img src="assets/avatar.webp" width="560" height="560" alt="Portrait of Piyush Vedwal" fetchpriority="high" decoding="async"></div>
+    <h1 class="name" id="name" aria-label="Piyush Vedwal"><span class="row" aria-hidden="true"></span><span class="row" aria-hidden="true"></span></h1>
+  </div>
   <div class="sub">
     <p>I'm a student developer. I built a <b>song recognition engine</b> from scratch and a <b>synthetic data generator</b> that protects privacy.</p>
     <div class="go"><a class="pill fill mag" href="#work">Selected work ↓</a><a class="pill mag" href="https://github.com/piyushvedwal" target="_blank" rel="noopener">GitHub ↗</a></div>
