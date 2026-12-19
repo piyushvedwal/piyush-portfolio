@@ -23,6 +23,7 @@
     "duplicate-zeros",
     "check-if-string-is-a-prefix-of-array",
     "intersection-of-two-linked-lists",
-    "contains-duplicate"
+    "contains-duplicate",
+    "first-bad-version"
   ]
 }
