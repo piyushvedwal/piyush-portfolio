@@ -5,7 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Piyush Kumar Vedwal | Portfolio</title>
 <meta name="claude:search" content="A kinetic single-page developer portfolio where scrolling speed drives the motion: skewing headlines, speed-reactive marquees, a pinned horizontal project showcase with a variable-weight cursor-reactive hero name, and a Ctrl/Cmd+K command palette. Dark with an electric lime accent and a light theme. Also called an award-style creative portfolio.">
-<meta name="description" content="Piyush Kumar Vedwal: software developer, CS undergraduate. Audio fingerprinting, differentially private ML, full-stack apps.">
+<meta name="description" content="Piyush Vedwal, B.Tech CS &amp; IT student in Jaipur, India, looking for software and ML internships. Built a song recognition engine, a differentially private data generator and a school attendance app.">
+<link rel="canonical" href="https://piyush-vedwal-portfolio.vercel.app/">
+<meta name="theme-color" content="#ff8a7a">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Piyush Vedwal">
+<meta property="og:title" content="Piyush Vedwal | Software &amp; ML internships">
+<meta property="og:description" content="B.Tech CS &amp; IT student. Song recognition engine, differentially private data generator, school attendance app. Live demos and source inside.">
+<meta property="og:url" content="https://piyush-vedwal-portfolio.vercel.app/">
+<meta property="og:image" content="https://piyush-vedwal-portfolio.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://piyush-vedwal-portfolio.vercel.app/assets/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Piyush Kumar Vedwal","url":"https://piyush-vedwal-portfolio.vercel.app/","image":"https://piyush-vedwal-portfolio.vercel.app/assets/avatar.webp","jobTitle":"Software developer (student)","address":{"@type":"PostalAddress","addressLocality":"Jaipur","addressCountry":"IN"},"alumniOf":"Ajeenkya DY Patil University","sameAs":["https://github.com/piyushvedwal","https://www.linkedin.com/in/piyush-vedwal/","https://leetcode.com/u/piyushvedwal/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@200..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -109,6 +123,14 @@ h2.big em{font-style:normal;color:var(--acc-text)}
 .stats{display:flex;gap:26px;flex-wrap:wrap;margin:18px 0}
 .stats div b{display:block;font-size:clamp(20px,2.2vw,30px);letter-spacing:-.04em;font-weight:600;}
 .stats div span{font-size:12px;color:var(--mute)}
+.flow{margin:18px 0 4px}.flow>span{display:block;color:var(--mute);margin-bottom:10px}
+.flow ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px 24px}
+.flow li{position:relative;font:500 11px var(--mono);padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}
+.flow li:not(:last-child)::after{content:'\2192';position:absolute;right:-18px;top:50%;transform:translateY(-52%);color:var(--acc-text)}
+.proof{margin-top:70px}.proof h4{margin-bottom:6px}
+.pr{display:grid;grid-template-columns:260px 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--line);align-items:baseline}
+.pr b{font-weight:500;font-size:15px;letter-spacing:-.01em}.pr .tags{margin:0;padding:0}
+.pr:last-child{border-bottom:1px solid var(--line)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:14px}
 .tags span{font:500 11px var(--mono);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mute)}
 .ln{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase}
@@ -221,7 +243,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
   #hs .track{flex-direction:column;transform:none!important;padding:0 20px;gap:20px}
   .pnl{flex:none;height:auto;grid-template-columns:1fr;border-radius:20px}
   .nums{grid-template-columns:repeat(2,1fr)}.jr{grid-template-columns:1fr}
-  .row2{grid-template-columns:1fr;gap:8px}.it{grid-template-columns:90px 1fr}.it a{grid-column:2}
+  .row2{grid-template-columns:1fr;gap:8px}.pr{grid-template-columns:1fr;gap:10px}.it{grid-template-columns:90px 1fr}.it a{grid-column:2}
   nav .hide{display:none}
 }
 @media (max-width:640px){nav{padding-left:16px;padding-right:16px}nav a,nav button{letter-spacing:.08em}nav .r{gap:14px}.hm{--s:16px;--g:4px}}
@@ -244,10 +266,10 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
     <h1 class="name" id="name" aria-label="Piyush Vedwal"><span class="row" aria-hidden="true"></span><span class="row" aria-hidden="true"></span></h1>
   </div>
   <div class="sub">
-    <p>I'm a student developer. I built a <b>song recognition engine</b> from scratch and a <b>synthetic data generator</b> that protects privacy.</p>
-    <div class="go"><a class="pill fill mag" href="#work">Selected work ↓</a><a class="pill mag" href="https://github.com/piyushvedwal" target="_blank" rel="noopener">GitHub ↗</a></div>
+    <p>I'm a student developer looking for a <b>software or ML internship</b>. I built a <b>song recognition engine</b> from scratch, a <b>synthetic data generator</b> that protects privacy, and a <b>school attendance app</b>.</p>
+    <div class="go"><a class="pill fill mag" href="#work">Selected work ↓</a><a class="pill mag" href="assets/Piyush-Vedwal-Resume.pdf" download="Piyush-Vedwal-Resume.pdf">Resume ↓</a><a class="pill mag" href="https://github.com/piyushvedwal" target="_blank" rel="noopener">GitHub ↗</a></div>
   </div>
-  <div class="meta mono"><span><span class="dot" style="display:inline-block;margin-right:8px"></span>Open to internships · 2026</span><span>Jaipur, India · <b id="clock">--:--</b></span><span>B.Tech CS &amp; IT · 2028</span></div>
+  <div class="meta mono"><span><span class="dot" style="display:inline-block;margin-right:8px"></span>Seeking SDE &amp; ML internships · 2026</span><span>Jaipur, India · <b id="clock">--:--</b></span><span>B.Tech CS &amp; IT · 2028</span></div>
 </header>
 
 <div class="mq" aria-hidden="true"><div class="t" id="mq1"></div></div>
@@ -275,6 +297,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
   <div class="mono acc">( 03 ) Capabilities</div>
   <h2 class="big vel" style="margin-top:20px">What I <em>use.</em></h2>
   <div class="rows" id="rows"></div>
+  <div class="proof"><h4 class="mono acc">Where I used them</h4><div id="proof"></div></div>
 </section>
 
 <section class="s pad" id="consistency" style="padding-top:0">
@@ -318,7 +341,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
 
 <section class="s pad" id="journey" style="padding-top:0">
   <div class="mono acc">( 05 ) Journey</div>
-  <h2 class="big vel" style="margin-top:20px">School, <em>certificates</em> and events.</h2>
+  <h2 class="big vel" style="margin-top:20px">School and <em>certificates.</em></h2>
   <div class="jr">
     <div>
       <h4 class="mono acc">Education</h4>
@@ -331,11 +354,8 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
       <div class="it"><span class="mono">Feb 2025</span><div><b>Java Essentials</b><span class="d">Infosys</span></div><a href="https://d3s27eh1wskpwv.cloudfront.net/placement/verification_photos6656add2-b2b7-4024-8979-010a7695d1d8.pdf" target="_blank" rel="noopener">Verify ↗</a></div>
     </div>
     <div>
-      <h4 class="mono acc">Recognition &amp; involvement</h4>
-      <div class="it"><span class="mono">2024</span><div><b>2nd place, Carrom tournament</b><span class="d">Impetus 2024 · ADYPU Sports Club</span></div><span></span></div>
-      <div class="it"><span class="mono">2025</span><div><b>Organiser, Treasure Hunt Competition</b><span class="d">#Tech2025 Sports Event · with the Cultural Club</span></div><span></span></div>
-      <div class="it"><span class="mono">Workshop</span><div><b>3D Printing Workshop</b><span class="d">Participant</span></div><span></span></div>
-      <div class="it"><span class="mono">Volunteer</span><div><b>Volunteer, #tech</b><span class="d">Event volunteering</span></div><span></span></div>
+      <h4 class="mono acc">Beyond code</h4>
+      <p class="d" style="color:var(--mute);font-size:14px;max-width:62ch;margin-top:14px">Organised the Treasure Hunt at #Tech2025, volunteered at #tech events, attended a 3D printing workshop, and won 2nd place in the Impetus 2024 carrom tournament.</p>
     </div>
   </div>
 </section>
@@ -346,7 +366,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
   <div><div class="mono acc">( 06 ) Contact</div><h2 class="big vel" style="margin:20px 0 40px">Let's build<br>something <em>together.</em></h2></div>
   <div>
     <a class="mail" id="mail" href="#contact"></a>
-    <div class="cl"><button class="pill fill mag" data-copy>Copy email</button><span style="flex-basis:100%;height:0"></span>
+    <div class="cl"><a class="pill fill mag" id="hire" href="#contact">Email me ↗</a><a class="pill mag" href="assets/Piyush-Vedwal-Resume.pdf" download="Piyush-Vedwal-Resume.pdf">Download resume ↓</a><button class="pill mag" data-copy>Copy email</button><span style="flex-basis:100%;height:0"></span>
       <a class="pill ic mag" href="https://www.linkedin.com/in/piyush-vedwal/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
       <a class="pill ic mag" href="https://github.com/piyushvedwal" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
       <a class="pill ic mag" href="https://leetcode.com/u/piyushvedwal/" target="_blank" rel="noopener" aria-label="LeetCode" title="LeetCode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.2 3.2 4.4 15a3.2 3.2 0 0 0 0 4.5l.1.1a3.2 3.2 0 0 0 4.5 0l3-3"/><path d="M8.6 10.6 12 7.2"/><path d="M12.8 12.6h8"/></svg></a>
@@ -385,23 +405,26 @@ const P=[
  {n:'01',tag:'Audio fingerprinting',title:'Naming a song from a noisy three-second clip.',year:'2026',
   body:'A Shazam-like song recognizer written in plain Python, with no ML libraries. It finds spectrogram peaks, hashes them, and votes on time offsets to search 999 GTZAN tracks. It runs as a Streamlit app where you can upload a clip or record from the mic, and it has pytest tests.',
   stats:[['96%','accuracy, clean clips'],['92%','5 s clip, 10 dB noise'],['12.8M','hashes, 46.7 MB']],
+  flow:['Audio clip','Spectrogram peaks','Hash pairs','Vote on time offset','Matched track'],
   stack:['Python','NumPy','SciPy','Pandas','Streamlit','GitHub Actions','pytest'],
   links:[['Live demo','https://audio-fingerprinting-uzv6d6h2pfjxyaqeciwpm2.streamlit.app/'],['Source','https://github.com/piyushvedwal/audio-fingerprinting']]},
  {n:'02',tag:'Privacy-preserving ML',title:"Fake data that doesn't expose real people.",year:'2026',
   body:'Generates synthetic table data with a differential privacy guarantee. The GAN discriminator is trained with DP-SGD using Opacus, so the whole output stays within an (ε, δ) privacy budget. I checked it with a membership inference attack and a distance-to-closest-record test. Built with Ganesh Khetawat.',
   stats:[['DP-SGD','formal (ε, δ) guarantee'],['MIA','attack on held-out rows'],['DCR','copy & leak detection']],
+  flow:['Real table','CTGAN + DP-SGD','Synthetic rows','MIA + DCR checks'],
   stack:['Python','PyTorch','Opacus','CTGAN','scikit-learn','Streamlit'],
   links:[['Live demo','https://piyush-synthetic-data-generator.streamlit.app/'],['Source','https://github.com/piyushvedwal/Privacy-Preserving-Synthetic-Data-Generator']]},
  {n:'03',tag:'Full-stack app',title:'Attendance tracking for a whole school.',year:'2026',
   body:'An attendance app I built from an SRS I wrote myself. Admins, teachers, students and parents each have their own view. Teachers mark attendance from a roster or with a check-in code, and reports export to CSV, Excel and PDF. It flags low attendance and odd patterns like possible proxy check-ins. Tests run on every push.',
   stats:[['4','user roles'],['39','automated tests'],['3','export formats']],
+  flow:['SRS','4 role views','Mark attendance','Flag odd patterns','CSV · Excel · PDF'],
   stack:['Python','Streamlit','SQLite','Pandas','Altair','pytest','GitHub Actions'],
   links:[['Live demo','https://sams-piyush-vedwal.streamlit.app/'],['Source','https://github.com/piyushvedwal/SAMS-Student-Attendance-Management-System'],['SRS','https://drive.google.com/file/d/13AoEI0MQ890NerwzBkql2jHTir0z27br/view?usp=share_link']]}
 ];
-const ROWS=[['Languages',['Python','Java','C++','SQL','HTML / CSS']],['Data & ML',['NumPy','Pandas','SciPy','PyTorch','scikit-learn','Opacus','CNN']],['Engineering',['Git','GitHub Actions','Streamlit','Docker','MySQL','SQLite','pytest','OOP']],['Style',['Communication','Critical thinking','Collaboration','Problem-solving','Adaptability']]];
+const ROWS=[['Languages',['Python','Java','C++','SQL','HTML / CSS']],['Data & ML',['NumPy','Pandas','SciPy','PyTorch','scikit-learn','Opacus']],['Engineering',['Git','GitHub Actions','Streamlit','SQLite','pytest','OOP']]];
 
 /* ---------- build ---------- */
-$('#mail').textContent=EMAIL;$('#mail').href='mailto:'+EMAIL;
+$('#mail').textContent=EMAIL;$('#mail').href='mailto:'+EMAIL;$('#hire').href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Internship opportunity')+'&body='+encodeURIComponent('Hi Piyush,\n\nI came across your portfolio and wanted to talk about ');
 const NAME=['PIYUSH','VEDWAL'];const rowsEl=$$('#name .row');let ci=0;
 NAME.forEach((w,r)=>[...w].forEach(c=>{const s=document.createElement('span');s.className='ch';s.textContent=c;s.style.setProperty('--i',ci++);rowsEl[r].appendChild(s)}));
 const chars=$$('.ch');
@@ -410,10 +433,12 @@ $('#mq1').innerHTML=mqHTML(['Python','PyTorch','Algorithms','Differential privac
 $('#mq2').innerHTML=mqHTML(['Open to internships','Jaipur','Let’s talk']);
 $('#trk').innerHTML=P.map(p=>`<article class="pnl"><div class="tx"><div class="no">${p.n}</div>
  <div class="mono acc" style="margin-top:16px">${p.tag} · ${p.year}</div><h3>${p.title}</h3><p>${p.body}</p>
+ <div class="flow"><span class="mono">How it works</span><ol>${p.flow.map(f=>`<li>${f}</li>`).join('')}</ol></div>
  <div class="stats">${p.stats.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
  <div class="tags">${p.stack.map(s=>`<span>${s}</span>`).join('')}</div>
  <div class="ln">${p.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</div></div>
  </article>`).join('');
+$('#proof').innerHTML=P.map(p=>`<div class="pr"><b>${p.n} · ${p.title.replace(/\.$/,'')}</b><div class="tags">${p.stack.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
 $('#rows').innerHTML=ROWS.map(r=>`<div class="row2"><span class="mono">${r[0]}</span><div class="words">${[...r[1],...r[1],...r[1]].map(x=>x+'<s>/</s>').join('')}</div></div>`).join('');
 const rev=$('#rev');rev.innerHTML=rev.textContent.split(' ').map(w=>`<span>${esc(w)}</span>`).join(' ');const rw=$$('#rev span');
 
@@ -645,7 +670,7 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttri
 const isMac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
 const go=id=>()=>$(id).scrollIntoView({behavior:RM?'auto':'smooth'}),ext=u=>()=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
 const CMDS=[['Go to Work','Navigate',go('#work')],['Go to About','Navigate',go('#about')],['Go to Skills','Navigate',go('#skills')],['Go to Consistency','Navigate',go('#consistency')],['Go to Journey','Navigate',go('#journey')],['Go to Contact','Navigate',go('#contact')],
- ['Toggle light / dark theme','Action',()=>$('#theme').click()],['Copy email address','Action',copyEmail],['Change colors (only for you, this tab)','Action',()=>window.__openColors()],
+ ['Toggle light / dark theme','Action',()=>$('#theme').click()],['Copy email address','Action',copyEmail],['Download resume (PDF)','Action',()=>{const a=document.createElement('a');a.href='/assets/Piyush-Vedwal-Resume.pdf';a.download='Piyush-Vedwal-Resume.pdf';document.body.appendChild(a);a.click();a.remove()}],['Change colors (only for you, this tab)','Action',()=>window.__openColors()],
  ['Open GitHub','Link',ext('https://github.com/piyushvedwal')],['Open LeetCode profile','Link',ext('https://leetcode.com/u/piyushvedwal/')],['Open LinkedIn','Link',ext('https://www.linkedin.com/in/piyush-vedwal/')],
  ...P.flatMap(p=>[[p.title.split(' ').slice(0,3).join(' ')+'…: live demo','Project '+p.n,ext(p.links[0][1])],[p.title.split(' ').slice(0,3).join(' ')+'…: source','Project '+p.n,ext(p.links[1][1])]])];
 let sel=0,list=[];
