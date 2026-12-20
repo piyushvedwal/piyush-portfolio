@@ -26,6 +26,7 @@
     "contains-duplicate",
     "first-bad-version",
     "reverse-linked-list-ii",
-    "longest-repeating-character-replacement"
+    "longest-repeating-character-replacement",
+    "sum-of-subarray-ranges"
   ]
 }
