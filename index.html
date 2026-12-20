@@ -285,7 +285,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
   </div>
   <div class="lc">
     <div class="lcs">
-      <div><b data-n="94" id="lcSolved">0</b><span>problems solved on LeetCode</span></div>
+      <div><b data-n="101" id="lcSolved">0</b><span>problems solved on LeetCode</span></div>
       <div><b id="lcAct">0</b><span>active days this year</span></div>
       <div><b id="lcCur">0</b><span>day current streak</span></div>
       <div><b id="lcBest">0</b><span>day longest streak</span></div>
@@ -440,7 +440,8 @@ $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundin
   const SNAP={"1771372800":1,"1773705600":1,"1773792000":4,"1773878400":2,"1773964800":1,"1774051200":1,"1774137600":1,"1775001600":1,"1786579200":2,"1786924800":3,"1787011200":1,"1787356800":7,"1787529600":5,"1788134400":2,"1788220800":2,"1788307200":2,"1788393600":2,"1788480000":2,"1788566400":3,"1788652800":1,"1790640000":1,"1796083200":5,"1796169600":5,"1796515200":3,"1796774400":10,"1796860800":5,"1796947200":7,"1797033600":8,"1797120000":4,"1797206400":5,"1797292800":6,"1797379200":5,"1797465600":6,"1797552000":1};
   const API='/api/leetcode',DAY=86400000,POLL=60000;
   const cells=$('#hmCells'),mon=$('#hmMon'),note=$('#lcNote'),tip=$('#tip');
-  let state={cal:SNAP,solved:94,e:40,m:48,h:6,live:false},builtFor=null,lastSolved=null,noteTimer=0;
+  let state={cal:SNAP,solved:101,e:44,m:51,h:6,live:false};try{const c=JSON.parse(localStorage.getItem('lc-last')||'null');if(c&&typeof c.solved==='number'&&c.solved>=state.solved)state=Object.assign(state,c,{live:false})}catch(e){}
+  let builtFor=null,lastSolved=null,noteTimer=0;
   const mob=()=>matchMedia('(max-width:640px)').matches;
   const utcToday=()=>{const n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())};
   const lvOf=n=>n===0?0:n<=1?1:n<=3?2:n<=6?3:4;
@@ -484,7 +485,7 @@ $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundin
     try{
       const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!j||typeof j.solved!=='number')throw 0;const off=!!r.headers.get('x-sw-cache');
       const gained=lastSolved!==null?j.solved-lastSolved:0;
-      state={cal:j.calendar||{},solved:j.solved,e:j.easy,m:j.medium,h:j.hard,live:true,off};lastSolved=j.solved;
+      state={cal:j.calendar||{},solved:j.solved,e:j.easy,m:j.medium,h:j.hard,live:true,off};lastSolved=j.solved;try{localStorage.setItem('lc-last',JSON.stringify({cal:state.cal,solved:j.solved,e:j.easy,m:j.medium,h:j.hard}))}catch(e){}
       render();
       if(gained>0){const sb=$('#lcSolved');sb.classList.add('bump');setTimeout(()=>sb.classList.remove('bump'),2500);
         setNote('+'+gained+' problem'+(gained>1?'s':'')+' solved just now',8000)}else stamp();
@@ -589,7 +590,7 @@ function frame(t){
   /* word reveal */
   const ar=rev.getBoundingClientRect(),prog=clamp((innerHeight*.85-ar.top)/(ar.height+innerHeight*.35),0,1);rw.forEach((s,i)=>s.classList.toggle('on',i/rw.length<prog));
   /* counters */
-  nums.forEach(n=>{if(seen.has(n))return;const r=n.getBoundingClientRect();if(r.top<innerHeight*.9){seen.add(n);const to=+n.dataset.n,t0=performance.now();(function f(tt){const k=clamp((tt-t0)/1400,0,1);n.textContent=Math.round(to*(1-Math.pow(1-k,4)));if(k<1)requestAnimationFrame(f)})(t0)}});
+  nums.forEach(n=>{if(seen.has(n))return;const r=n.getBoundingClientRect();if(r.top<innerHeight*.9){seen.add(n);const t0=performance.now();(function f(tt){const to=+n.dataset.n,k=clamp((tt-t0)/1400,0,1);n.textContent=Math.round(to*(1-Math.pow(1-k,4)));if(k<1)requestAnimationFrame(f)})(t0)}});
   /* cursor follow */
   cx=lerp(cx,mx,.2);cy=lerp(cy,my,.2);$('#cur').style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;
   requestAnimationFrame(frame)}
