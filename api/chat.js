@@ -10,7 +10,7 @@ const MODELS = [process.env.GROQ_MODEL, 'llama-3.3-70b-versatile', 'openai/gpt-o
 
 const FACTS = `
 ABOUT PIYUSH
-- Full name: Piyush Kumar Vedwal. Lives in Jaipur, India. B.Tech in Computer Science & IT (2024-2028) at Ajeenkya DY Patil University, ALTA School of Technology. Currently a third-year student.
+- Full name: Piyush Kumar Vedwal. Home town: Jaipur, Rajasthan, India (his family home is there). He currently lives in Pune, Maharashtra, India because of his studies. B.Tech in Computer Science & IT (2024-2028) at Ajeenkya DY Patil University, ALTA School of Technology, which is in Pune, Maharashtra (NOT in Jaipur). Currently a third-year student.
 - Looking for software (SDE) and machine-learning internships in 2026.
 - Likes to understand how something works and then build it himself. Solves a DSA problem most days. Helps organise the tech fest events at his university.
 - Contact: email ${EMAIL} , LinkedIn https://www.linkedin.com/in/piyush-vedwal/ , GitHub https://github.com/piyushvedwal , LeetCode https://leetcode.com/u/piyushvedwal/ , X @piyush_vedwal , Instagram @_piyushvedwal.
@@ -63,10 +63,10 @@ const FAQ = [
   [/(project|built|build|made|work\b|portfolio)/i, "Piyush has built three main projects: (1) Mini Shazam, a song recognizer in plain Python, (2) a privacy-preserving synthetic data generator using differential privacy, and (3) SAMS, a school attendance app. Each has a live demo and source code on the portfolio. Ask about any of them for details."],
   [/(skill|stack|tech|language|python|java|c\+\+|sql|tools|framework)/i, 'Languages: Python, Java, C++, SQL, HTML/CSS. Data & ML: NumPy, Pandas, SciPy, PyTorch, scikit-learn, Opacus. Engineering: Git, GitHub Actions, Streamlit, SQLite, pytest, OOP.'],
   [/(leetcode|dsa|coding|problem|algorithm|github|streak)/i, 'Piyush has solved over 100 LeetCode problems and codes most days. The live LeetCode and GitHub activity charts are on the portfolio. LeetCode: https://leetcode.com/u/piyushvedwal/ , GitHub: https://github.com/piyushvedwal'],
-  [/(educat|college|universit|study|degree|btech|b\.tech|student|year|graduat|marks|school)/i, 'Piyush is doing a B.Tech in Computer Science & IT (2024-2028) at Ajeenkya DY Patil University, ALTA School of Technology. He is currently in his third year.'],
+  [/(educat|college|universit|study|degree|btech|b\.tech|student|year|graduat|marks|school)/i, 'Piyush is doing a B.Tech in Computer Science & IT (2024-2028) at Ajeenkya DY Patil University, ALTA School of Technology. He is currently in his third year. The university is in Pune, Maharashtra, where he lives while studying.'],
   [/(certif|course|bootcamp)/i, 'Certifications: Python Bootcamp (LetsUpgrade, Mar 2025), Java Concepts and Java Essentials (Infosys, Feb 2025). Verification links are in the Journey section of the portfolio.'],
-  [/(where|location|city|jaipur|live|based)/i, 'Piyush is based in Jaipur, India.'],
-  [/(who|about|yourself|introduc)/i, "Piyush Kumar Vedwal is a third-year B.Tech CS & IT student from Jaipur. He likes to understand how things work and then build them himself: a song recognition engine, a privacy-preserving data generator and a school attendance app. He is looking for software and ML internships in 2026."]
+  [/(where|location|city|jaipur|pune|live|living|stay|staying|based|relocat|reside|home)/i, 'Piyush is from Jaipur, Rajasthan, and his family home is there. He currently lives in Pune, Maharashtra, because his university is in Pune.'],
+  [/(who|about|yourself|introduc)/i, "Piyush Kumar Vedwal is a third-year B.Tech CS & IT student from Jaipur who currently studies and lives in Pune. He likes to understand how things work and then build them himself: a song recognition engine, a privacy-preserving data generator and a school attendance app. He is looking for software and ML internships in 2026."]
 ];
 function faqAnswer(q) {
   for (const [re, a] of FAQ) if (re.test(q)) return a;
