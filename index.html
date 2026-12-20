@@ -145,6 +145,35 @@ h2.big em{font-style:normal;color:var(--acc-text)}
 .nums b{display:block;font-size:clamp(32px,5vw,70px);letter-spacing:-.06em;line-height:.9;font-weight:600}
 .nums span{color:var(--mute);font-size:13px}
 
+
+/* ask-about-me chat */
+#chatBtn{position:fixed;right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,28px);z-index:120;display:flex;align-items:center;gap:10px;background:var(--acc);color:var(--acc-ink);border:0;border-radius:999px;padding:14px 20px;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+#chatBtn i{width:8px;height:8px;border-radius:50%;background:var(--acc-ink)}
+#chat{position:fixed;right:clamp(16px,3vw,32px);bottom:clamp(70px,8vw,92px);z-index:465;width:min(390px,calc(100vw - 24px));height:min(580px,calc(100svh - 120px));display:none;flex-direction:column;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.28);overflow:hidden}
+#chat.open{display:flex}
+#chat header{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+#chat header b{font-weight:600;font-size:15px;letter-spacing:-.01em;display:block}
+#chat header span{font-size:12px;color:var(--mute);line-height:1.4;display:block;margin-top:3px}
+#chat header button{background:none;border:1px solid var(--line);border-radius:50%;width:30px;height:30px;flex:none;color:var(--text);font-size:16px;line-height:1}
+#chLog{flex:1;overflow:auto;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+#chLog .m{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
+#chLog .a{background:var(--bg2);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+#chLog .u{background:var(--acc);color:var(--acc-ink);align-self:flex-end;border-bottom-right-radius:4px}
+#chLog .m a{color:inherit;text-decoration:underline}
+#chLog .t{color:var(--mute)}
+#chChips{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 12px}
+#chChips button{font:500 11px var(--mono);border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:999px;padding:6px 11px}
+#chat form{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+#chat input{flex:1;min-width:0;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font:400 14px var(--sans,inherit)}
+#chat input:focus{outline:2px solid var(--acc);outline-offset:1px}
+#chat form button{background:var(--text);color:var(--bg);border:0;border-radius:12px;padding:0 16px;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+#chat form button:disabled{opacity:.45}
+body.cc #chat,body.cc #chat *{cursor:auto}
+body.cc #chat button,body.cc #chatBtn{cursor:pointer}
+body.cc #chat input{cursor:text}
+body:has(#chat.open:hover) #cur{opacity:0!important}
+@media (max-width:640px){#chatBtn{padding:12px 16px}#chat{right:8px;left:8px;width:auto;bottom:66px;height:min(72svh,calc(100svh - 90px))}}
+
 /* skills rows */
 .rows{margin-top:60px;border-top:1px solid var(--line)}
 .row2{display:grid;grid-template-columns:160px 1fr;gap:20px;padding:30px 0;border-bottom:1px solid var(--line);align-items:center;overflow:hidden}
@@ -377,6 +406,13 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
 </section>
 
 
+<button id="chatBtn" aria-haspopup="dialog" aria-expanded="false"><i></i>Ask about me</button>
+<div id="chat" role="dialog" aria-label="Ask about Piyush" aria-modal="false">
+  <header><div><b>Ask about Piyush</b><span>AI assistant. Your questions are sent to Piyush, so he can see what people ask.</span></div><button type="button" id="chClose" aria-label="Close chat">&times;</button></header>
+  <div id="chLog" aria-live="polite"></div>
+  <div id="chChips"></div>
+  <form id="chForm" autocomplete="off"><input id="chIn" maxlength="500" placeholder="Ask anything about Piyush…" aria-label="Your question"><button id="chSend" type="submit">Send</button></form>
+</div>
 <div id="cp" hidden role="dialog" aria-label="Customize colors">
   <h5>Make it yours</h5>
   <div class="lab">Accent</div><div class="sw" id="swA"></div>
@@ -669,8 +705,42 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttri
 /* ---------- command palette ---------- */
 const isMac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
 const go=id=>()=>$(id).scrollIntoView({behavior:RM?'auto':'smooth'}),ext=u=>()=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+
+/* ---------- Ask about me chat ---------- */
+(()=>{
+  const btn=$('#chatBtn'),box=$('#chat'),log=$('#chLog'),inp=$('#chIn'),send=$('#chSend'),chips=$('#chChips');
+  const GREET="Hi! I'm Piyush's AI assistant. Ask me about his projects, skills or internship plans. If you'd like him to reply, type your name and email here and he will be notified.";
+  const SUG=['What has Piyush built?','Is he open to internships?','What is his tech stack?','How can I contact him?'];
+  let hist=[],busy=false;
+  try{hist=JSON.parse(sessionStorage.getItem('chat-hist')||'[]')}catch(e){}
+  const save=()=>{try{sessionStorage.setItem('chat-hist',JSON.stringify(hist.slice(-12)))}catch(e){}};
+  const link=t=>esc(t).replace(/https:\/\/[^\s<)]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+  function add(role,text,cls){const d=document.createElement('div');d.className='m '+(role==='user'?'u':'a')+(cls?' '+cls:'');if(role==='user')d.textContent=text;else d.innerHTML=link(text);log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+  function draw(){log.innerHTML='';add('assistant',GREET);hist.forEach(m=>add(m.role,m.content));chips.style.display=hist.length?'none':'flex'}
+  chips.innerHTML=SUG.map(q=>`<button type="button">${esc(q)}</button>`).join('');
+  chips.onclick=e=>{const b=e.target.closest('button');if(b)ask(b.textContent)};
+  function open(v){box.classList.toggle('open',v);btn.setAttribute('aria-expanded',v);if(v){if(!log.children.length)draw();setTimeout(()=>inp.focus(),50)}}
+  btn.onclick=()=>open(!box.classList.contains('open'));
+  $('#chClose').onclick=()=>open(false);
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('open')&&!$('#pal').classList.contains('open'))open(false)});
+  window.__openChat=()=>open(true);
+  async function ask(q){
+    q=q.trim();if(!q||busy)return;busy=true;send.disabled=true;inp.value='';chips.style.display='none';
+    hist.push({role:'user',content:q});add('user',q);
+    const t=add('assistant','Thinking…','t');
+    try{
+      const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:hist})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok||!j.reply)throw new Error(j.error||'failed');
+      t.remove();hist.push({role:'assistant',content:j.reply});add('assistant',j.reply);
+    }catch(e){t.remove();hist.pop();add('assistant',(e&&e.message&&e.message!=='failed'&&e.message!=='Failed to fetch')?e.message:'Sorry, the assistant is unavailable right now. Please use the Email me button in the Contact section.','t')}
+    save();busy=false;send.disabled=false;inp.focus();
+  }
+  $('#chForm').onsubmit=e=>{e.preventDefault();ask(inp.value)};
+})();
+
 const CMDS=[['Go to Work','Navigate',go('#work')],['Go to About','Navigate',go('#about')],['Go to Skills','Navigate',go('#skills')],['Go to Consistency','Navigate',go('#consistency')],['Go to Journey','Navigate',go('#journey')],['Go to Contact','Navigate',go('#contact')],
- ['Toggle light / dark theme','Action',()=>$('#theme').click()],['Copy email address','Action',copyEmail],['Download resume (PDF)','Action',()=>{const a=document.createElement('a');a.href='/assets/Piyush-Vedwal-Resume.pdf';a.download='Piyush-Vedwal-Resume.pdf';document.body.appendChild(a);a.click();a.remove()}],['Change colors (only for you, this tab)','Action',()=>window.__openColors()],
+ ['Ask the AI about Piyush','Action',()=>window.__openChat()],['Toggle light / dark theme','Action',()=>$('#theme').click()],['Copy email address','Action',copyEmail],['Download resume (PDF)','Action',()=>{const a=document.createElement('a');a.href='/assets/Piyush-Vedwal-Resume.pdf';a.download='Piyush-Vedwal-Resume.pdf';document.body.appendChild(a);a.click();a.remove()}],['Change colors (only for you, this tab)','Action',()=>window.__openColors()],
  ['Open GitHub','Link',ext('https://github.com/piyushvedwal')],['Open LeetCode profile','Link',ext('https://leetcode.com/u/piyushvedwal/')],['Open LinkedIn','Link',ext('https://www.linkedin.com/in/piyush-vedwal/')],
  ...P.flatMap(p=>[[p.title.split(' ').slice(0,3).join(' ')+'…: live demo','Project '+p.n,ext(p.links[0][1])],[p.title.split(' ').slice(0,3).join(' ')+'…: source','Project '+p.n,ext(p.links[1][1])]])];
 let sel=0,list=[];
