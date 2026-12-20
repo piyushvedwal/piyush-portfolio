@@ -57,6 +57,9 @@ nav .sg{width:84px;height:29px;background:var(--text);-webkit-mask:url(assets/si
 #cbtn{display:flex;align-items:center;padding:4px}
 #cbtn i{width:16px;height:16px;border-radius:50%;background:var(--acc);border:2px solid var(--text);display:block;transition:transform .2s}
 #cbtn:hover i{transform:scale(1.2)}
+#chatBtn{display:flex;align-items:center;padding:4px;color:var(--text)}
+#chatBtn svg{width:20px;height:20px;transition:transform .2s}
+#chatBtn:hover svg,#chatBtn[aria-expanded=true] svg{transform:scale(1.15);color:var(--acc-text)}
 #bar{position:fixed;left:0;top:0;height:3px;width:0;background:var(--acc);z-index:110}
 
 /* cursor */
@@ -147,9 +150,7 @@ h2.big em{font-style:normal;color:var(--acc-text)}
 
 
 /* ask-about-me chat */
-#chatBtn{position:fixed;right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,28px);z-index:120;display:flex;align-items:center;gap:10px;background:var(--acc);color:var(--acc-ink);border:0;border-radius:999px;padding:14px 20px;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
-#chatBtn i{width:8px;height:8px;border-radius:50%;background:var(--acc-ink)}
-#chat{position:fixed;right:clamp(16px,3vw,32px);bottom:clamp(70px,8vw,92px);z-index:465;width:min(390px,calc(100vw - 24px));height:min(580px,calc(100svh - 120px));display:none;flex-direction:column;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.28);overflow:hidden}
+#chat{position:fixed;right:clamp(20px,4vw,56px);top:72px;z-index:465;width:min(390px,calc(100vw - 24px));height:min(580px,calc(100svh - 92px));display:none;flex-direction:column;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.28);overflow:hidden}
 #chat.open{display:flex}
 #chat header{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 #chat header b{font-weight:600;font-size:15px;letter-spacing:-.01em;display:block}
@@ -169,10 +170,10 @@ h2.big em{font-style:normal;color:var(--acc-text)}
 #chat form button{background:var(--text);color:var(--bg);border:0;border-radius:12px;padding:0 16px;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em}
 #chat form button:disabled{opacity:.45}
 body.cc #chat,body.cc #chat *{cursor:auto}
-body.cc #chat button,body.cc #chatBtn{cursor:pointer}
+body.cc #chat button{cursor:pointer}
 body.cc #chat input{cursor:text}
 body:has(#chat.open:hover) #cur{opacity:0!important}
-@media (max-width:640px){#chatBtn{padding:12px 16px}#chat{right:8px;left:8px;width:auto;bottom:66px;height:min(72svh,calc(100svh - 90px))}}
+@media (max-width:640px){#chat{right:8px;left:8px;width:auto;top:64px;height:calc(100svh - 80px)}}
 
 /* skills rows */
 .rows{margin-top:60px;border-top:1px solid var(--line)}
@@ -286,7 +287,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
 <nav>
   <a href="#home" class="brand" aria-label="Piyush Vedwal, home"><span class="lg"><b>/&gt;V</b></span><span class="sg" aria-hidden="true"></span></a>
   <div class="r"><a class="hide" href="#work">Work</a><a class="hide" href="#about">About</a><a class="hide" href="#contact">Contact</a>
-    <button id="theme" aria-label="Switch between light and dark theme"></button><button id="cbtn" aria-label="Change colors" title="Change colors" aria-expanded="false"><i></i></button><button id="palBtn" aria-label="Open command palette">Menu</button></div>
+    <button id="theme" aria-label="Switch between light and dark theme"></button><button id="cbtn" aria-label="Change colors" title="Change colors" aria-expanded="false"><i></i></button><button id="chatBtn" aria-label="Ask about Piyush" title="Ask about Piyush" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.7A8 8 0 1 1 21 12z"/></svg></button><button id="palBtn" aria-label="Open command palette">Menu</button></div>
 </nav>
 
 <header class="hero pad" id="home">
@@ -406,7 +407,6 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
 </section>
 
 
-<button id="chatBtn" aria-haspopup="dialog" aria-expanded="false"><i></i>Ask about me</button>
 <div id="chat" role="dialog" aria-label="Ask about Piyush" aria-modal="false">
   <header><div><b>Ask about Piyush</b><span>AI assistant. Your questions are sent to Piyush, so he can see what people ask.</span></div><button type="button" id="chClose" aria-label="Close chat">&times;</button></header>
   <div id="chLog" aria-live="polite"></div>
@@ -691,7 +691,7 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttri
     el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(key==='a')S.acc=b.dataset.c===AC[0]?null:b.dataset.c;else S.bg=b.dataset.c===BG[0]&&root.dataset.theme==='dark'?null:b.dataset.c;apply()});
     $('input',el).addEventListener('input',e=>{if(key==='a')S.acc=e.target.value;else S.bg=e.target.value;apply()})}
   build('#swA',AC,'a');build('#swB',BG,'b');
-  const open=o=>{$('#cp').hidden=!o;$('#cbtn').setAttribute('aria-expanded',!!o);$('#palBtn').setAttribute('aria-expanded',o&&true)};
+  const open=o=>{if(o){$('#chat').classList.remove('open');$('#chatBtn').setAttribute('aria-expanded',false)}$('#cp').hidden=!o;$('#cbtn').setAttribute('aria-expanded',!!o);$('#palBtn').setAttribute('aria-expanded',o&&true)};
   $('#cr').onclick=()=>{S={acc:null,bg:null};apply()};
   document.addEventListener('pointerdown',e=>{if(!$('#cp').hidden&&!e.target.closest('#cp,#pal,#cbtn'))open(false)});
   addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
@@ -719,7 +719,7 @@ const go=id=>()=>$(id).scrollIntoView({behavior:RM?'auto':'smooth'}),ext=u=>()=>
   function draw(){log.innerHTML='';add('assistant',GREET);hist.forEach(m=>add(m.role,m.content));chips.style.display=hist.length?'none':'flex'}
   chips.innerHTML=SUG.map(q=>`<button type="button">${esc(q)}</button>`).join('');
   chips.onclick=e=>{const b=e.target.closest('button');if(b)ask(b.textContent)};
-  function open(v){box.classList.toggle('open',v);btn.setAttribute('aria-expanded',v);if(v){if(!log.children.length)draw();setTimeout(()=>inp.focus(),50)}}
+  function open(v){if(v){$('#cp').hidden=true;$('#cbtn').setAttribute('aria-expanded',false)}box.classList.toggle('open',v);btn.setAttribute('aria-expanded',v);if(v){if(!log.children.length)draw();setTimeout(()=>inp.focus(),50)}}
   btn.onclick=()=>open(!box.classList.contains('open'));
   $('#chClose').onclick=()=>open(false);
   addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('open')&&!$('#pal').classList.contains('open'))open(false)});
