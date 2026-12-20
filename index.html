@@ -54,6 +54,9 @@ nav .lg{font:400 24px/1 var(--mono);display:inline-flex;align-items:baseline;gap
 nav .lg i{font-style:normal;font-weight:300;color:var(--acc-text)}
 nav .lg b{font:800 26px/1 var(--disp);letter-spacing:-.04em}
 nav .sg{width:84px;height:29px;background:var(--text);-webkit-mask:url(assets/signature.webp) center/contain no-repeat;mask:url(assets/signature.webp) center/contain no-repeat}
+/* desktop: signature only. phone: logo only */
+@media (min-width:641px){nav .lg{display:none}}
+@media (max-width:640px){nav .sg{display:none}}
 #cbtn{display:flex;align-items:center;padding:4px}
 #cbtn i{width:16px;height:16px;border-radius:50%;background:var(--acc);border:2px solid var(--text);display:block;transition:transform .2s}
 #cbtn:hover i{transform:scale(1.2)}
