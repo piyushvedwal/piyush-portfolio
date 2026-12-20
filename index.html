@@ -65,7 +65,7 @@ nav .sg{width:84px;height:29px;background:var(--text);-webkit-mask:url(assets/si
 /* cursor */
 #cur{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px #fff,0 0 0 3.5px rgba(0,0,0,.6);z-index:450;pointer-events:none;display:grid;place-items:center;opacity:0;transition:width .1s,height .1s,opacity .15s;font:600 11px var(--mono);color:var(--acc-ink);text-transform:uppercase;letter-spacing:.08em}
 #cur.big{width:92px;height:92px}#cur span{opacity:0;transition:.1s}#cur.big span{opacity:1}
-@media (hover:none){#cur{display:none}}
+#cur{display:none!important}
 @media (hover:hover){body.cc,body.cc a,body.cc button{cursor:none}}
 /* inside the menu and the colour panel use the normal system cursor instead of the custom dot */
 body.cc #pal,body.cc #pal *,body.cc #cp,body.cc #cp *{cursor:auto}
@@ -492,8 +492,8 @@ const tick=()=>$('#clock').textContent=new Date().toLocaleTimeString('en-GB',{ti
 
 /* ---------- cursor + magnetic ---------- */
 let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
-addEventListener('pointermove',e=>{mx=cx=e.clientX;my=cy=e.clientY;$('#cur').style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`});
-if(fine){document.body.classList.add('cc');$('#cur').style.opacity=1}
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+/* system cursor: the custom dot is switched off */
 $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
 
 /* ---------- LeetCode consistency: live from /api/leetcode, snapshot as fallback ---------- */
@@ -653,7 +653,7 @@ function frame(t){
   /* counters */
   nums.forEach(n=>{if(seen.has(n))return;const r=n.getBoundingClientRect();if(r.top<innerHeight*.9){seen.add(n);const t0=performance.now();(function f(tt){const to=+n.dataset.n,k=clamp((tt-t0)/1400,0,1);n.textContent=Math.round(to*(1-Math.pow(1-k,4)));if(k<1)requestAnimationFrame(f)})(t0)}});
   /* cursor follow */
-  cx=mx;cy=my;$('#cur').style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;
+  
   requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 
