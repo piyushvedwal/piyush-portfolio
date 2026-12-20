@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A kinetic single-page developer portfolio where scrolling speed drives the motion: skewing headlines, speed-reactive marquees, a pinned horizontal project showcase with a variable-weight cursor-reactive hero name, and a Ctrl/Cmd+K command palette. Dark with an electric lime accent and a light theme. Also called an award-style creative portfolio.">
 <meta name="description" content="Piyush Vedwal, B.Tech CS &amp; IT student in Jaipur, India, looking for software and ML internships. Built a song recognition engine, a differentially private data generator and a school attendance app.">
 <link rel="canonical" href="https://piyush-vedwal-portfolio.vercel.app/">
-<meta name="theme-color" content="#ff8a7a">
+<meta name="theme-color" content="#ffb347">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -24,9 +24,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@200..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f0e0d;--bg2:#181614;--line:#2c2926;--text:#efeadf;--mute:#9a948a;--acc:#ff8a7a;--acc-text:#ff8a7a;--acc-ink:#14110f;
+:root{--bg:#0f0e0d;--bg2:#181614;--line:#2c2926;--text:#efeadf;--mute:#9a948a;--acc:#ffb347;--acc-text:#ffb347;--heat:#ffb347;--acc-ink:#14110f;
   --disp:'Bricolage Grotesque',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
-[data-theme=light]{--bg:#ffffff;--bg2:#f8f5f3;--line:#ebe5e2;--text:#0e0c14;--mute:#69635f;--acc:#ff8a7a;--acc-text:#d03f2c;--acc-ink:#14110f}
+[data-theme=light]{--bg:#ffffff;--bg2:#faf7f2;--line:#eee8df;--text:#0e0c14;--mute:#69635f;--acc:#ffb347;--acc-text:#b45f06;--heat:#f08c00;--acc-ink:#14110f}
 [data-theme=light] body::after{opacity:0}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-padding-top:20px}
@@ -227,17 +227,17 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
 .hm .cells{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,var(--s));grid-auto-columns:var(--s);gap:var(--g);grid-column:2;grid-row:2}
 .hm .d{width:var(--s);height:var(--s);border-radius:5px;background:color-mix(in srgb,var(--text) 9%,var(--bg));transform:scale(0);transition:transform .5s cubic-bezier(.2,.9,.2,1),background .2s;transition-delay:calc(var(--c)*9ms)}
 .hm.in .d{transform:scale(1)}
-.hm .d.l1{background:color-mix(in srgb,var(--acc-text) 32%,var(--bg))}
-.hm .d.l2{background:color-mix(in srgb,var(--acc-text) 58%,var(--bg))}
-.hm .d.l3{background:color-mix(in srgb,var(--acc-text) 82%,var(--bg))}
-.hm .d.l4{background:var(--acc-text)}
+.hm .d.l1{background:color-mix(in srgb,var(--heat) 32%,var(--bg))}
+.hm .d.l2{background:color-mix(in srgb,var(--heat) 58%,var(--bg))}
+.hm .d.l3{background:color-mix(in srgb,var(--heat) 82%,var(--bg))}
+.hm .d.l4{background:var(--heat)}
 .hm .d.f{visibility:hidden}
 .hm.in .d:hover{transform:scale(1.35);transition-delay:0s}
 .lcf{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;margin-top:22px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .lcf .lg{display:flex;gap:6px;align-items:center}.lcf .lg i{width:14px;height:14px;border-radius:4px;display:inline-block}
 .lcf .pill{color:var(--text);letter-spacing:.1em}
 .diff{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:0 0 44px;background:var(--line)}
-.diff i{display:block;height:100%}.diff i:nth-child(1){background:color-mix(in srgb,var(--acc-text) 38%,var(--bg))}.diff i:nth-child(2){background:color-mix(in srgb,var(--acc-text) 70%,var(--bg))}.diff i:nth-child(3){background:var(--acc-text)}
+.diff i{display:block;height:100%}.diff i:nth-child(1){background:color-mix(in srgb,var(--heat) 38%,var(--bg))}.diff i:nth-child(2){background:color-mix(in srgb,var(--heat) 70%,var(--bg))}.diff i:nth-child(3){background:var(--heat)}
 .dl{display:flex;gap:26px;flex-wrap:wrap;margin:-30px 0 44px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 #cp{position:fixed;right:clamp(20px,4vw,56px);top:72px;z-index:460;max-height:calc(100svh - 92px);overflow:auto;width:min(320px,calc(100vw - 40px));background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 #cp[hidden]{display:none}
@@ -347,7 +347,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
     <div class="hmw"><div class="hm" id="hm" role="img" aria-label="LeetCode submission calendar for the past year">
       <div class="mon" id="hmMon"></div><div class="days"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div><div class="cells" id="hmCells"></div></div></div>
     <div class="lcf"><span id="lcNote"></span>
-      <span class="lg">Less <i style="background:color-mix(in srgb,var(--text) 9%,var(--bg))"></i><i style="background:color-mix(in srgb,var(--acc-text) 32%,var(--bg))"></i><i style="background:color-mix(in srgb,var(--acc-text) 58%,var(--bg))"></i><i style="background:color-mix(in srgb,var(--acc-text) 82%,var(--bg))"></i><i style="background:var(--acc-text)"></i> More</span>
+      <span class="lg">Less <i style="background:color-mix(in srgb,var(--text) 9%,var(--bg))"></i><i style="background:color-mix(in srgb,var(--heat) 32%,var(--bg))"></i><i style="background:color-mix(in srgb,var(--heat) 58%,var(--bg))"></i><i style="background:color-mix(in srgb,var(--heat) 82%,var(--bg))"></i><i style="background:var(--heat)"></i> More</span>
       <a class="pill" href="https://leetcode.com/u/piyushvedwal/" target="_blank" rel="noopener">View LeetCode profile ↗</a></div>
   </div>
 
@@ -363,7 +363,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
     <div class="hmw"><div class="hm" id="ghm" role="img" aria-label="GitHub contribution calendar for the past year">
       <div class="mon" id="ghMon"></div><div class="days"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div><div class="cells" id="ghCells"></div></div></div>
     <div class="lcf"><span id="ghNote">Loading…</span>
-      <span class="lg">Less <i style="background:color-mix(in srgb,var(--text) 9%,var(--bg))"></i><i style="background:color-mix(in srgb,var(--acc-text) 32%,var(--bg))"></i><i style="background:color-mix(in srgb,var(--acc-text) 58%,var(--bg))"></i><i style="background:color-mix(in srgb,var(--acc-text) 82%,var(--bg))"></i><i style="background:var(--acc-text)"></i> More</span>
+      <span class="lg">Less <i style="background:color-mix(in srgb,var(--text) 9%,var(--bg))"></i><i style="background:color-mix(in srgb,var(--heat) 32%,var(--bg))"></i><i style="background:color-mix(in srgb,var(--heat) 58%,var(--bg))"></i><i style="background:color-mix(in srgb,var(--heat) 82%,var(--bg))"></i><i style="background:var(--heat)"></i> More</span>
       <a class="pill" href="https://github.com/piyushvedwal" target="_blank" rel="noopener">View GitHub profile ↗</a></div>
   </div>
 </section>
@@ -668,7 +668,7 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttri
   const lum=a=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(a[0])+.7152*f(a[1])+.0722*f(a[2])};
   const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
   const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
-  const AC=['#ff8a7a','#ffb347','#f4d03f','#7ee0b0','#5fc8ff','#ff9ecb','#c8ff3d'];
+  const AC=['#ffb347','#ff8a7a','#f4d03f','#7ee0b0','#5fc8ff','#ff9ecb','#c8ff3d'];
   const BG=['#0f0e0d','#0b1220','#1b1026','#0f1a14','#ffffff','#fff6e5','#eaf3ff','#fde8f0'];
   let S={acc:null,bg:null};
   try{const v=JSON.parse(sessionStorage.getItem('visitor-colors')||'null');if(v)S=v}catch(e){}
@@ -680,10 +680,10 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttri
       st.setProperty('--bg',S.bg);st.setProperty('--bg2',r2h(mix(b,t,.06)));st.setProperty('--line',r2h(mix(b,t,.16)));
       st.setProperty('--text',r2h(t));st.setProperty('--mute',r2h(mix(b,t,.62)))}
     else VARS.forEach(v=>st.removeProperty(v));
-    if(S.acc){const a=h2r(S.acc);st.setProperty('--acc',S.acc);st.setProperty('--acc-ink',lum(a)>.4?'#14110f':'#ffffff');
+    if(S.acc){const a=h2r(S.acc);st.setProperty('--acc',S.acc);st.setProperty('--heat',S.acc);st.setProperty('--acc-ink',lum(a)>.4?'#14110f':'#ffffff');
       const bg=h2r(getComputedStyle(root).getPropertyValue('--bg').trim()||'#000000'),toward=lum(bg)>.4?[0,0,0]:[255,255,255];
       let t=a,i=0;while(ratio(t,bg)<4.5&&i<40){t=mix(t,toward,.05);i++}st.setProperty('--acc-text',r2h(t))}
-    else['--acc','--acc-ink','--acc-text'].forEach(v=>st.removeProperty(v));
+    else['--acc','--acc-ink','--acc-text','--heat'].forEach(v=>st.removeProperty(v));
     $$('#cp .sw button').forEach(b=>b.classList.toggle('on',b.dataset.k==='a'?(S.acc||AC[0]).toLowerCase()===b.dataset.c&&(S.acc||AC[0])===b.dataset.c.toLowerCase():(S.bg||'')===b.dataset.c));
     keep()}
   function build(id,list,key){const el=$(id);
