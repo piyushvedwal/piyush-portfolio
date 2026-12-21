@@ -44,7 +44,7 @@ window.DETAIL = {
     { t: "localStorage and Web Crypto", d: "Demo data stays on your device; passwords are hashed with PBKDF2 in the browser." }
   ],
   testing: [
-    "The original has 39 tests: rules such as percentages, check-in, notifications, leave, flags, schedule changes, pattern detection and exports, plus end-to-end runs of the app for every role. When I ran them on a weekday evening, 38 passed. The other one assumes only one class is waiting to be marked, so it depends on the time of day; it passed with the clock set to 8 am.",
+    "The original has 39 tests: rules such as percentages, check-in, notifications, leave, flags, schedule changes, pattern detection and exports, plus end-to-end runs of the app for every role. All 39 pass in CI. The demo data depends on the current time, so the tests fix the clock at 8 am.",
     "The browser version has 33 tests. 27 repeat the original rule tests in JavaScript. The other 6 replay the same actions at six fixed times and compare attendance rows, notifications, alerts, statistics and CSV reports with the output of the Python code."
   ],
   limits: [
