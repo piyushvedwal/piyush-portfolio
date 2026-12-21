@@ -28,6 +28,7 @@
     "reverse-linked-list-ii",
     "longest-repeating-character-replacement",
     "sum-of-subarray-ranges",
-    "check-if-an-original-string-exists-given-two-encoded-strings"
+    "check-if-an-original-string-exists-given-two-encoded-strings",
+    "find-numbers-with-even-number-of-digits"
   ]
 }
