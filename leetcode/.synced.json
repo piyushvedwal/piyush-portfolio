@@ -29,6 +29,7 @@
     "longest-repeating-character-replacement",
     "sum-of-subarray-ranges",
     "check-if-an-original-string-exists-given-two-encoded-strings",
-    "find-numbers-with-even-number-of-digits"
+    "find-numbers-with-even-number-of-digits",
+    "convert-binary-number-in-a-linked-list-to-integer"
   ]
 }
