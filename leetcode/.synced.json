@@ -30,6 +30,7 @@
     "sum-of-subarray-ranges",
     "check-if-an-original-string-exists-given-two-encoded-strings",
     "find-numbers-with-even-number-of-digits",
-    "convert-binary-number-in-a-linked-list-to-integer"
+    "convert-binary-number-in-a-linked-list-to-integer",
+    "remove-all-adjacent-duplicates-in-string"
   ]
 }
