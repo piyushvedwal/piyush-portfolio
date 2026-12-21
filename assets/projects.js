@@ -1,0 +1,20 @@
+window.PROJECTS=[
+ {n:'01',slug:'mini-shazam',name:'Mini Shazam',line:'Names a song from a noisy three-second clip, in plain Python.',tag:'Audio fingerprinting',title:'Naming a song from a noisy three-second clip.',year:'2026',
+  body:'A Shazam-like song recognizer written in plain Python, with no ML libraries. It finds spectrogram peaks, hashes them, and votes on time offsets to search 999 GTZAN tracks. It runs as a Streamlit app where you can upload a clip or record from the mic, and it has pytest tests.',
+  stats:[['95.5%','accuracy, 10 s clean clips'],['91.5%','5 s clip, 10 dB noise'],['12.8M','hashes, 46.7 MB']],
+  flow:['Audio clip','Spectrogram peaks','Hash pairs','Vote on time offset','Matched track'],
+  stack:['Python','NumPy','SciPy','Pandas','Streamlit','pytest'],
+  links:[['Live demo','https://mini-shazam.vercel.app/'],['Source','https://github.com/piyushvedwal/audio-fingerprinting'],['SRS','/assets/srs/mini-shazam-srs.pdf']]},
+ {n:'02',slug:'private-data-generator',name:'Private Synthetic Data Generator',line:'Fake table data from a GAN trained with differential privacy.',tag:'Privacy-preserving ML',title:'Making fake table data while limiting what it reveals.',year:'2026',
+  body:'Generates synthetic table data. The GAN discriminator is trained with DP-SGD using Opacus, which gives an (ε, δ) guarantee for that training step. Column statistics and category values are still read from the real data, so it is not an end-to-end guarantee. I checked it with a membership inference attack and a distance-to-closest-record test. Built with Ganesh Khetawat.',
+  stats:[['DP-SGD','(ε, δ) bound on training'],['MIA','attack on held-out rows'],['DCR','copy & leak detection']],
+  flow:['Real table','CTGAN + DP-SGD','Synthetic rows','MIA + DCR checks'],
+  stack:['Python','PyTorch','Opacus','CTGAN','scikit-learn','Streamlit'],
+  links:[['Live demo','https://private-data-generator.vercel.app/'],['Source','https://github.com/piyushvedwal/Privacy-Preserving-Synthetic-Data-Generator'],['SRS','/assets/srs/private-data-generator-srs.pdf']]},
+ {n:'03',slug:'sams-attendance',name:'SAMS: School Attendance',line:'Attendance tracking for a whole school.',tag:'Full-stack app',title:'Attendance tracking for a whole school.',year:'2026',
+  body:'An attendance app I built from an SRS I wrote myself. Admins, teachers, students and parents each have their own view. Teachers mark attendance from a roster or with a check-in code, and reports export to CSV, Excel and PDF. It flags low attendance and odd patterns like possible proxy check-ins. Tests run on every push.',
+  stats:[['4','user roles'],['39','automated tests'],['3','export formats']],
+  flow:['SRS','4 role views','Mark attendance','Flag odd patterns','CSV · Excel · PDF'],
+  stack:['Python','Streamlit','SQLite','Pandas','Altair','pytest','GitHub Actions'],
+  links:[['Live demo','https://sams-attendance-smoky.vercel.app/'],['Source','https://github.com/piyushvedwal/SAMS-Student-Attendance-Management-System'],['SRS','/assets/srs/sams-attendance-srs.pdf']]}
+];

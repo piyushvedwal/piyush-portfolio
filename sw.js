@@ -1,6 +1,6 @@
 /* Offline support: the page, images and the last chart data are kept on the visitor's device. */
-const V='v1',SHELL='shell-'+V,RT='rt-'+V;
-const PRE=['/','/assets/avatar.webp','/assets/signature.webp'];
+const V='v2',SHELL='shell-'+V,RT='rt-'+V;
+const PRE=['/','/assets/avatar.webp','/assets/signature.webp','/assets/projects.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==SHELL&&k!==RT).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 const put=(name,req,res)=>{if(res&&(res.ok||res.type==='opaque'))caches.open(name).then(c=>c.put(req,res.clone()));return res};
@@ -10,7 +10,8 @@ self.addEventListener('fetch',e=>{
   const u=new URL(r.url);
   if(u.origin===location.origin){
     if(r.mode==='navigate'){
-      e.respondWith(fetch(r).then(res=>{if(res.ok)caches.open(SHELL).then(c=>c.put('/',res.clone()));return res}).catch(()=>caches.match('/',{ignoreSearch:true})));return}
+      const key=u.pathname==='/'||u.pathname==='/index.html'?'/':r;
+      e.respondWith(fetch(r).then(res=>{if(res.ok)caches.open(SHELL).then(c=>c.put(key,res.clone()));return res}).catch(async()=>(await caches.match(key))||(await caches.match('/'))||Response.error()));return}
     if(u.pathname.startsWith('/api/')){
       e.respondWith(fetch(r).then(res=>put(RT,r,res)).catch(async()=>{const c=await caches.match(r,{ignoreSearch:true});return c?marked(c):Response.error()}));return}
     if(u.pathname.startsWith('/assets/')){

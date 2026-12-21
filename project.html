@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project | Piyush Vedwal</title>
+<meta name="description" content="Project details from Piyush Vedwal's portfolio.">
+<meta name="theme-color" content="#ffb347">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@200..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0e0d;--bg2:#181614;--line:#2c2926;--text:#efeadf;--mute:#9a948a;--acc:#ffb347;--acc-text:#ffb347;--acc-ink:#14110f;--disp:'Bricolage Grotesque',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+[data-theme=light]{--bg:#ffffff;--bg2:#faf7f2;--line:#eee8df;--text:#0e0c14;--mute:#69635f;--acc:#ffb347;--acc-text:#b45f06;--acc-ink:#14110f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 15px/1.5 var(--disp);-webkit-font-smoothing:antialiased;min-height:100svh}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}.acc{color:var(--acc-text)}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,4vw,56px);background:var(--bg);color:var(--text);border-bottom:1px solid var(--line);white-space:nowrap;font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+nav .r{display:flex;align-items:center;gap:26px}
+nav .brand{display:flex;align-items:center;gap:14px;text-transform:none;letter-spacing:0}
+nav .lg{display:inline-flex;color:var(--text)}
+nav .lg b{font:800 26px/1 var(--disp);letter-spacing:-.04em}
+nav .sg{width:84px;height:29px;background:var(--text);-webkit-mask:url(/assets/signature.webp) center/contain no-repeat;mask:url(/assets/signature.webp) center/contain no-repeat}
+@media (min-width:641px){nav .lg{display:none}}
+@media (max-width:640px){nav .sg{display:none}nav{padding:16px}nav .r{gap:14px}}
+nav button{letter-spacing:inherit;text-transform:inherit}
+nav a:hover,nav button:hover{color:var(--acc-text)}
+main{max-width:920px;margin:0 auto;padding:clamp(110px,14vw,150px) clamp(20px,4vw,56px) 80px}
+.back{display:inline-block;color:var(--mute);margin-bottom:46px}.back:hover{color:var(--acc-text)}
+.no{font-size:clamp(64px,9vw,120px);font-weight:700;letter-spacing:-.06em;line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--acc-text)}
+h1{font-size:clamp(34px,6vw,76px);line-height:1;letter-spacing:-.05em;font-weight:600;margin:22px 0 14px}
+.lead{font-size:clamp(18px,2.2vw,26px);line-height:1.25;letter-spacing:-.02em;color:var(--text);max-width:34ch}
+.body{color:var(--mute);font-size:clamp(15px,1.3vw,17px);line-height:1.6;max-width:62ch;margin-top:34px}
+h4{margin:46px 0 14px;color:var(--mute);font-weight:500}
+.flow ol{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px}
+.flow li{position:relative;font:500 12px var(--mono);padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);color:var(--text)}
+.flow li:not(:last-child)::after{content:'\2192';position:absolute;right:-21px;top:50%;transform:translateY(-52%);color:var(--acc-text)}
+.stats{display:flex;gap:clamp(24px,5vw,60px);flex-wrap:wrap}
+.stats b{display:block;font-size:clamp(28px,4vw,48px);letter-spacing:-.04em;font-weight:600;color:var(--acc-text)}
+.stats span{font-size:13px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font:500 12px var(--mono);border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--mute)}
+.ln{display:flex;flex-wrap:wrap;gap:12px;margin-top:46px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;border:1px solid var(--line);font:500 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;transition:background .12s,color .12s,border-color .12s}
+.pill:hover{border-color:var(--acc)}.pill.fill{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}.pill.fill:hover{filter:brightness(.95)}
+.next{display:block;margin-top:90px;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.next span{color:var(--mute);display:block;margin-bottom:8px}
+.next b{font-size:clamp(24px,3.6vw,46px);font-weight:600;letter-spacing:-.04em;transition:color .12s}.next:hover b{color:var(--acc-text)}
+footer{margin-top:60px;color:var(--mute)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.035em;font-weight:600;margin:72px 0 18px;scroll-margin-top:90px}
+.para{color:var(--mute);font-size:clamp(15px,1.3vw,17px);line-height:1.65;max-width:66ch;margin-top:12px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.toc button{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--mute);transition:border-color .12s,color .12s}
+.toc button:hover{border-color:var(--acc);color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{border:1px solid var(--line);border-radius:18px;background:var(--bg2);padding:22px}
+.tile b{display:block;font-weight:600;font-size:17px;letter-spacing:-.015em;margin-bottom:8px}
+.tile p{color:var(--mute);font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:46px 1fr;gap:14px;padding:20px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s,decimal-leading-zero);font:500 12px var(--mono);color:var(--acc-text);padding-top:4px}
+.steps b{display:block;font-size:17px;font-weight:600;margin-bottom:6px}
+.steps p{color:var(--mute);font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.bul{padding-left:18px;color:var(--mute);font-size:15px;line-height:1.65;max-width:66ch}.bul li{margin-top:8px}.bul li::marker{color:var(--acc-text)}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.steps li{grid-template-columns:30px 1fr;gap:10px}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="brand" aria-label="Piyush Vedwal, home"><span class="lg"><b>/&gt;V</b></span><span class="sg" aria-hidden="true"></span></a>
+  <div class="r"><a href="/#work">All work</a><a href="/#contact">Contact</a><button id="theme" aria-label="Switch between light and dark theme"></button></div>
+</nav>
+<main id="main"></main>
+<script src="/assets/projects.js"></script>
+<script>
+(function(){
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var root=document.documentElement,P=window.PROJECTS||[];
+  var slug=new URLSearchParams(location.search).get('p');
+  var i=P.findIndex(function(p){return p.slug===slug});
+  if(i<0){location.replace('/#work');return}
+  var p=P[i],nx=P[(i+1)%P.length];
+  /* theme toggle: this tab only, always starts dark */
+  var tb=document.getElementById('theme');
+  function setTheme(t){root.dataset.theme=t;tb.textContent=t==='dark'?'\u263E Dark':'\u2600 Light'}
+  tb.onclick=function(){setTheme(root.dataset.theme==='dark'?'light':'dark');applyAccent()};
+  /* keep the accent colour a visitor picked on the main page (this tab only) */
+  function h2r(h){h=h.replace('#','');return[0,2,4].map(function(k){return parseInt(h.substr(k,2),16)})}
+  function r2h(a){return '#'+a.map(function(v){return Math.round(v).toString(16).padStart(2,'0')}).join('')}
+  function lum(a){var f=function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(a[0])+.7152*f(a[1])+.0722*f(a[2])}
+  function ratio(a,b){var x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+  function applyAccent(){
+    var v=null;try{v=JSON.parse(sessionStorage.getItem('visitor-colors')||'null')}catch(e){}
+    var st=root.style;
+    if(!v||!v.acc){['--acc','--acc-ink','--acc-text'].forEach(function(k){st.removeProperty(k)});return}
+    var a=h2r(v.acc);st.setProperty('--acc',v.acc);st.setProperty('--acc-ink',lum(a)>.4?'#14110f':'#ffffff');
+    var bg=h2r(getComputedStyle(root).getPropertyValue('--bg').trim()||'#0f0e0d'),to=lum(bg)>.4?[0,0,0]:[255,255,255],t=a,n=0;
+    while(ratio(t,bg)<4.5&&n<40){t=t.map(function(c,k){return c+(to[k]-c)*.05});n++}
+    st.setProperty('--acc-text',r2h(t));
+  }
+  setTheme('dark');applyAccent();
+  /* page content */
+  document.title=p.name+' | Piyush Vedwal';
+  var md=document.querySelector('meta[name=description]');if(md)md.content=p.name+': '+p.line;
+  var paras=function(a){return(a||[]).map(function(t){return '<p class="para">'+esc(t)+'</p>'}).join('')};
+  var tiles=function(a){return '<div class="grid">'+(a||[]).map(function(x){return '<div class="tile"><b>'+esc(x.t)+'</b><p>'+esc(x.d)+'</p></div>'}).join('')+'</div>'};
+  var steps=function(a){return '<ol class="steps">'+(a||[]).map(function(x){return '<li><div><b>'+esc(x.t)+'</b><p>'+esc(x.d)+'</p></div></li>'}).join('')+'</ol>'};
+  var bul=function(a){return '<ul class="bul">'+(a||[]).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>'};
+  function linkRow(d){
+    var demo=(d&&d.demo)||p.links[0][1];
+    var all=[['Live demo',demo],p.links[1]];
+    if(d&&d.srs)all.push(['SRS document (PDF)',d.srs]);
+    return '<div class="ln">'+all.map(function(l,k){return '<a class="pill'+(k===0?' fill':'')+'" href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+' \u2197</a>'}).join('')+'</div>';
+  }
+  function render(d){
+    var sec=[];
+    var add=function(id,title,html){sec.push([id,title,html])};
+    var flow='<div class="flow"><ol>'+p.flow.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ol></div>';
+    var stats='<div class="stats">'+p.stats.map(function(s){return '<div><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>'}).join('')+'</div>';
+    if(d){
+      add('overview','What it is',paras(d.overview));
+      add('problem','The problem it solves',paras(d.problem));
+      add('features','Features',tiles(d.features));
+      add('how','How it works',flow+'<div style="margin-top:22px">'+steps(d.how)+'</div>');
+      add('results','Results',stats);
+      add('build','How it was built',steps(d.build));
+      add('stack','Tech stack',tiles(d.stack));
+      add('testing','Testing',paras(d.testing));
+      add('limits','Limitations',bul(d.limits));
+      add('next','What comes next',bul(d.next));
+    }else{
+      add('overview','What it is','<p class="para">'+esc(p.body)+'</p>');
+      add('how','How it works',flow);
+      add('results','Results',stats);
+      add('stack','Tech stack','<div class="tags">'+p.stack.map(function(s){return '<span>'+esc(s)+'</span>'}).join('')+'</div>');
+    }
+    document.getElementById('main').innerHTML=
+      '<a class="back mono" href="/#work">\u2190 All work</a>'+
+      '<div class="no">'+esc(p.n)+'</div>'+
+      '<div class="mono acc" style="margin-top:22px">'+esc(p.tag)+' \u00b7 '+esc(p.year)+'</div>'+
+      '<h1>'+esc(p.name)+'</h1>'+
+      '<p class="lead">'+esc(p.title)+'</p>'+
+      linkRow(d)+
+      (d&&d.webNote?'<p class="para" style="font-size:13px">'+esc(d.webNote)+'</p>':'')+
+      '<div class="toc">'+sec.map(function(x){return '<button type="button" data-go="'+x[0]+'">'+esc(x[1])+'</button>'}).join('')+'</div>'+
+      sec.map(function(x){return '<section><h2 id="'+x[0]+'">'+esc(x[1])+'</h2>'+x[2]+'</section>'}).join('')+
+      linkRow(d)+
+      '<a class="next" href="project.html?p='+esc(nx.slug)+'"><span class="mono">Next project</span><b>'+esc(nx.name)+' \u2192</b></a>'+
+      '<footer class="mono">\u00a9 2026 Piyush Kumar Vedwal</footer>';
+    [].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.onclick=function(){document.getElementById(b.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
+  }
+  var sc=document.createElement('script');
+  sc.src='/assets/detail/'+p.slug+'.js';
+  sc.onload=function(){render(window.DETAIL)};
+  sc.onerror=function(){render(null)};
+  document.head.appendChild(sc);
+  window.scrollTo(0,0);
+})();
+</script>
+</body>
+</html>

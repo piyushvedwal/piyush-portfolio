@@ -118,14 +118,15 @@ h2.big em{font-style:normal;color:var(--acc-text)}
 /* horizontal work */
 #work{position:relative}
 .wh{padding-top:clamp(80px,12vw,170px)}
-#hs{position:relative}
-#hs .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
-#hs .track{display:flex;gap:4vw;padding-left:clamp(20px,4vw,56px);padding-right:10vw;will-change:transform}
-.pnl{flex:0 0 min(86vw,620px);height:min(78svh,720px);border:1px solid var(--line);border-radius:28px;background:var(--bg2);display:grid;grid-template-columns:1fr;overflow:hidden}
-.pnl .tx{padding:clamp(24px,3vw,48px);display:flex;flex-direction:column;overflow:auto}
-.pnl .no{font-size:clamp(52px,6vw,90px);font-weight:700;letter-spacing:-.06em;line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--acc-text)}
-.pnl h3{font-size:clamp(20px,2vw,28px);line-height:1.05;letter-spacing:-.03em;font-weight:600;margin:18px 0 12px}
-.pnl p{color:var(--mute);font-size:clamp(13px,1vw,14px)}
+/* project list */
+.plist{margin:56px clamp(20px,4vw,56px) 0;border-top:1px solid var(--line)}
+.pj{display:grid;grid-template-columns:64px 1fr auto;gap:20px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line);transition:padding .12s}
+.pj .n{color:var(--mute)}
+.pj b{display:block;font-size:clamp(24px,3.6vw,52px);font-weight:600;letter-spacing:-.04em;line-height:1.05;transition:color .12s}
+.pj i{display:block;font-style:normal;color:var(--mute);font-size:clamp(14px,1.3vw,17px);margin-top:10px;max-width:60ch}
+.pj .a{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font:400 20px var(--mono);transition:background .12s,color .12s,border-color .12s}
+.pj:hover{padding-left:14px}.pj:hover b{color:var(--acc-text)}.pj:hover .a{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.pj:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
 .stats{display:flex;gap:26px;flex-wrap:wrap;margin:18px 0}
 .stats div b{display:block;font-size:clamp(20px,2.2vw,30px);letter-spacing:-.04em;font-weight:600;}
 .stats div span{font-size:12px;color:var(--mute)}
@@ -176,7 +177,7 @@ body.cc #chat,body.cc #chat *{cursor:auto}
 body.cc #chat button{cursor:pointer}
 body.cc #chat input{cursor:text}
 body:has(#chat.open:hover) #cur{opacity:0!important}
-@media (max-width:640px){#chat{right:8px;left:8px;width:auto;top:64px;height:calc(100svh - 80px)}}
+@media (max-width:640px){.pj{grid-template-columns:34px 1fr auto;gap:12px;padding:26px 0}.pj .a{width:40px;height:40px}#chat{right:8px;left:8px;width:auto;top:64px;height:calc(100svh - 80px)}}
 
 /* skills rows */
 .rows{margin-top:60px;border-top:1px solid var(--line)}
@@ -272,9 +273,6 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
 @media (max-width:860px){
   .lcs{grid-template-columns:repeat(2,1fr)}
   .sub{grid-template-columns:1fr}.sub .go{justify-self:start}
-  #hs{height:auto!important}#hs .stick{position:static;height:auto;overflow:visible}
-  #hs .track{flex-direction:column;transform:none!important;padding:0 20px;gap:20px}
-  .pnl{flex:none;height:auto;grid-template-columns:1fr;border-radius:20px}
   .nums{grid-template-columns:repeat(2,1fr)}.jr{grid-template-columns:1fr}
   .row2{grid-template-columns:1fr;gap:8px}.pr{grid-template-columns:1fr;gap:10px}.it{grid-template-columns:90px 1fr}.it a{grid-column:2}
   nav .hide{display:none}
@@ -299,7 +297,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
     <h1 class="name" id="name" aria-label="Piyush Vedwal"><span class="row" aria-hidden="true"></span><span class="row" aria-hidden="true"></span></h1>
   </div>
   <div class="sub">
-    <p>I'm a student developer looking for a <b>software or ML internship</b>. I built a <b>song recognition engine</b> from scratch, a <b>synthetic data generator</b> that protects privacy, and a <b>school attendance app</b>.</p>
+    <p>I'm a student developer looking for a <b>software or ML internship</b>. I built a <b>song recognition engine</b> from scratch, a <b>synthetic data generator</b> with differential privacy, and a <b>school attendance app</b>.</p>
     <div class="go"><a class="pill fill mag" href="#work">Selected work ↓</a><a class="pill mag" href="assets/Piyush-Vedwal-Resume.pdf" download="Piyush-Vedwal-Resume.pdf">Resume ↓</a><a class="pill mag" href="https://github.com/piyushvedwal" target="_blank" rel="noopener">GitHub ↗</a></div>
   </div>
   <div class="meta mono"><span><span class="dot" style="display:inline-block;margin-right:8px"></span>Seeking SDE &amp; ML internships · 2026</span><span>Pune, India · <b id="clock">--:--</b></span><span>B.Tech CS &amp; IT · 2028</span></div>
@@ -309,8 +307,8 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
 
 <section id="work">
   <div class="wh pad"><div class="mono acc">( 01 ) Selected work</div><h2 class="big vel" style="margin-top:20px">Things I've <br><em>built.</em></h2>
-    <p class="mono" style="color:var(--mute);margin-top:26px">Scroll sideways →</p></div>
-  <div id="hs"><div class="stick"><div class="track" id="trk"></div></div></div>
+    <p class="mono" style="color:var(--mute);margin-top:26px">Tap a project to read more</p></div>
+  <div class="plist" id="plist"></div>
 </section>
 
 <section class="s pad" id="about">
@@ -427,6 +425,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
   <input id="q" placeholder="Type a command or search…" autocomplete="off" aria-label="Search commands"><div id="res"></div>
   <div class="hh"><span>↑↓ navigate</span><span>↵ select</span><span>esc close</span></div></div></div>
 
+<script src="assets/projects.js"></script>
 <script>
 /* TODO: replace with your contact email before deploying */
 const EMAIL='piyushvedwal2@gmail.com';
@@ -439,26 +438,7 @@ const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const mobile=()=>innerWidth<=860;
 
 /* ---------- data ---------- */
-const P=[
- {n:'01',tag:'Audio fingerprinting',title:'Naming a song from a noisy three-second clip.',year:'2026',
-  body:'A Shazam-like song recognizer written in plain Python, with no ML libraries. It finds spectrogram peaks, hashes them, and votes on time offsets to search 999 GTZAN tracks. It runs as a Streamlit app where you can upload a clip or record from the mic, and it has pytest tests.',
-  stats:[['96%','accuracy, clean clips'],['92%','5 s clip, 10 dB noise'],['12.8M','hashes, 46.7 MB']],
-  flow:['Audio clip','Spectrogram peaks','Hash pairs','Vote on time offset','Matched track'],
-  stack:['Python','NumPy','SciPy','Pandas','Streamlit','GitHub Actions','pytest'],
-  links:[['Live demo','https://audio-fingerprinting-uzv6d6h2pfjxyaqeciwpm2.streamlit.app/'],['Source','https://github.com/piyushvedwal/audio-fingerprinting']]},
- {n:'02',tag:'Privacy-preserving ML',title:"Fake data that doesn't expose real people.",year:'2026',
-  body:'Generates synthetic table data with a differential privacy guarantee. The GAN discriminator is trained with DP-SGD using Opacus, so the whole output stays within an (ε, δ) privacy budget. I checked it with a membership inference attack and a distance-to-closest-record test. Built with Ganesh Khetawat.',
-  stats:[['DP-SGD','formal (ε, δ) guarantee'],['MIA','attack on held-out rows'],['DCR','copy & leak detection']],
-  flow:['Real table','CTGAN + DP-SGD','Synthetic rows','MIA + DCR checks'],
-  stack:['Python','PyTorch','Opacus','CTGAN','scikit-learn','Streamlit'],
-  links:[['Live demo','https://piyush-synthetic-data-generator.streamlit.app/'],['Source','https://github.com/piyushvedwal/Privacy-Preserving-Synthetic-Data-Generator']]},
- {n:'03',tag:'Full-stack app',title:'Attendance tracking for a whole school.',year:'2026',
-  body:'An attendance app I built from an SRS I wrote myself. Admins, teachers, students and parents each have their own view. Teachers mark attendance from a roster or with a check-in code, and reports export to CSV, Excel and PDF. It flags low attendance and odd patterns like possible proxy check-ins. Tests run on every push.',
-  stats:[['4','user roles'],['39','automated tests'],['3','export formats']],
-  flow:['SRS','4 role views','Mark attendance','Flag odd patterns','CSV · Excel · PDF'],
-  stack:['Python','Streamlit','SQLite','Pandas','Altair','pytest','GitHub Actions'],
-  links:[['Live demo','https://sams-piyush-vedwal.streamlit.app/'],['Source','https://github.com/piyushvedwal/SAMS-Student-Attendance-Management-System'],['SRS','https://drive.google.com/file/d/13AoEI0MQ890NerwzBkql2jHTir0z27br/view?usp=share_link']]}
-];
+const P=window.PROJECTS;
 const ROWS=[['Languages',['Python','Java','C++','SQL','HTML / CSS']],['Data & ML',['NumPy','Pandas','SciPy','PyTorch','scikit-learn','Opacus']],['Engineering',['Git','GitHub Actions','Streamlit','SQLite','pytest','OOP']]];
 
 /* ---------- build ---------- */
@@ -469,19 +449,15 @@ const chars=$$('.ch');
 const mqHTML=(w)=>Array.from({length:4},()=>w.map(x=>`<span>${x}</span><span><i>✦</i></span>`).join('')).join('');
 $('#mq1').innerHTML=mqHTML(['Python','PyTorch','Algorithms','Differential privacy','Streamlit']);
 $('#mq2').innerHTML=mqHTML(['Open to internships','Pune','Let’s talk']);
-$('#trk').innerHTML=P.map(p=>`<article class="pnl"><div class="tx"><div class="no">${p.n}</div>
- <div class="mono acc" style="margin-top:16px">${p.tag} · ${p.year}</div><h3>${p.title}</h3><p>${p.body}</p>
- <div class="flow"><span class="mono">How it works</span><ol>${p.flow.map(f=>`<li>${f}</li>`).join('')}</ol></div>
- <div class="stats">${p.stats.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
- <div class="tags">${p.stack.map(s=>`<span>${s}</span>`).join('')}</div>
- <div class="ln">${p.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</div></div>
- </article>`).join('');
+$('#plist').innerHTML=P.map(p=>`<a class="pj" href="project.html?p=${p.slug}" aria-label="${esc(p.name)}: ${esc(p.line)}"><span class="n mono">${p.n}</span><span class="t"><b>${esc(p.name)}</b><i>${esc(p.line)}</i></span><span class="a" aria-hidden="true">→</span></a>`).join('');
 $('#proof').innerHTML=P.map(p=>`<div class="pr"><b>${p.n} · ${p.title.replace(/\.$/,'')}</b><div class="tags">${p.stack.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
 $('#rows').innerHTML=ROWS.map(r=>`<div class="row2"><span class="mono">${r[0]}</span><div class="words">${[...r[1],...r[1],...r[1]].map(x=>x+'<s>/</s>').join('')}</div></div>`).join('');
 const rev=$('#rev');rev.innerHTML=rev.textContent.split(' ').map(w=>`<span>${esc(w)}</span>`).join(' ');const rw=$$('#rev span');
 
 /* ---------- preloader ---------- */
-(function(){let n=0;const el=$('#pc');const t=setInterval(()=>{n+=Math.ceil(Math.random()*9);if(n>=100){n=100;clearInterval(t);setTimeout(()=>document.body.classList.add('ready'),250)}el.textContent=n},RM?1:45)})();
+(function(){const seenIntro=/project\.html/.test(document.referrer); /* coming back from a project page: skip the intro */
+  if(seenIntro){$('#pre').style.display='none';document.body.classList.add('ready');return}
+  let n=0;const el=$('#pc');const t=setInterval(()=>{n+=Math.ceil(Math.random()*9);if(n>=100){n=100;clearInterval(t);setTimeout(()=>document.body.classList.add('ready'),250)}el.textContent=n},RM?1:45)})();
 
 /* ---------- theme / toast / copy ---------- */
 function setTheme(t){document.documentElement.dataset.theme=t;store('theme',t);$('#theme').textContent=t==='dark'?'☾ Dark':'☀ Light'}
@@ -632,11 +608,8 @@ $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundin
 /* ---------- velocity engine ---------- */
 let sy=scrollY,v=0,vs=0,lastY=scrollY,hp=0;
 const vels=$$('.vel'),mq=[{el:$('#mq1'),x:0,dir:-1},{el:$('#mq2'),x:0,dir:1}],words=$$('.words');let wx=words.map(()=>0);
-const hs=$('#hs'),trk=$('#trk'),nums=$$('[data-n]');
+const nums=$$('[data-n]');
 const seen=new WeakSet();
-function layout(){if(mobile()){hs.style.height='';return}
-  const tw=trk.scrollWidth;hs.style.height=(tw-innerWidth+innerHeight)+'px'}
-addEventListener('resize',layout);addEventListener('load',layout);layout();
 function frame(t){
   const y=scrollY;v=y-lastY;lastY=y;vs=lerp(vs,v,.12);const sk=clamp(vs*.12,-9,9);
   $('#bar').style.width=(y/(document.documentElement.scrollHeight-innerHeight||1)*100)+'%';
@@ -645,9 +618,6 @@ function frame(t){
   /* hero letters: weight follows cursor, lift follows velocity */
   if(!RM)chars.forEach((c,i)=>{const r=c.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-mx,r.top+r.height/2-my),w=clamp(800-d*.5,620,800);
     c.style.fontVariationSettings=`'wght' ${Math.round(w)}`;if(document.body.classList.contains('ready')&&c.style.transitionDelay!=='0s'&&t>4500){c.style.transitionDelay='0s'}});
-  /* horizontal showcase */
-  if(!mobile()){const r=hs.getBoundingClientRect(),max=hs.offsetHeight-innerHeight,p=clamp(-r.top/(max||1),0,1);hp=lerp(hp,p,RM?1:.1);
-    const tx=-hp*(trk.scrollWidth-innerWidth);trk.style.transform=`translateX(${tx}px) skewX(${clamp((p-hp)*-60,-6,6)}deg)`}
   /* skills rows slide against each other */
   words.forEach((w,i)=>{const r=w.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const dir=i%2?1:-1,base=(r.top-innerHeight/2)*.35*dir;w.style.transform=`translateX(${base-(dir*200)}px)`});
   /* word reveal */
@@ -744,7 +714,7 @@ const go=id=>()=>$(id).scrollIntoView({behavior:RM?'auto':'smooth'}),ext=u=>()=>
 const CMDS=[['Go to Work','Navigate',go('#work')],['Go to About','Navigate',go('#about')],['Go to Skills','Navigate',go('#skills')],['Go to Consistency','Navigate',go('#consistency')],['Go to Journey','Navigate',go('#journey')],['Go to Contact','Navigate',go('#contact')],
  ['Ask the AI about Piyush','Action',()=>window.__openChat()],['Toggle light / dark theme','Action',()=>$('#theme').click()],['Copy email address','Action',copyEmail],['Download resume (PDF)','Action',()=>{const a=document.createElement('a');a.href='/assets/Piyush-Vedwal-Resume.pdf';a.download='Piyush-Vedwal-Resume.pdf';document.body.appendChild(a);a.click();a.remove()}],['Change colors (only for you, this tab)','Action',()=>window.__openColors()],
  ['Open GitHub','Link',ext('https://github.com/piyushvedwal')],['Open LeetCode profile','Link',ext('https://leetcode.com/u/piyushvedwal/')],['Open LinkedIn','Link',ext('https://www.linkedin.com/in/piyush-vedwal/')],
- ...P.flatMap(p=>[[p.title.split(' ').slice(0,3).join(' ')+'…: live demo','Project '+p.n,ext(p.links[0][1])],[p.title.split(' ').slice(0,3).join(' ')+'…: source','Project '+p.n,ext(p.links[1][1])]])];
+ ...P.flatMap(p=>[[p.name+': details','Project '+p.n,()=>{location.href='project.html?p='+p.slug}],[p.name+': live demo','Project '+p.n,ext(p.links[0][1])],[p.name+': source','Project '+p.n,ext(p.links[1][1])]])];
 let sel=0,list=[];
 function render(){const q=$('#q').value.trim().toLowerCase();list=CMDS.filter(c=>!q||(c[0]+' '+c[1]).toLowerCase().includes(q));sel=Math.min(sel,Math.max(0,list.length-1));
   $('#res').innerHTML=list.length?list.map((c,i)=>`<button data-i="${i}" class="${i===sel?'sel':''}"><span>${esc(c[0])}</span><small>${c[1]}</small></button>`).join(''):'<div style="padding:20px;color:var(--mute)">No matches.</div>';
