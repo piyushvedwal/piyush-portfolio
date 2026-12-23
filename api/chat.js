@@ -31,7 +31,7 @@ PROBLEM SOLVING
 
 EDUCATION AND CERTIFICATES
 - B.Tech CS & IT, 2024-2028, in progress. Class XII 66% (2023), Class X 71.6% (2021).
-- Python Bootcamp (LetsUpgrade, Mar 2025), Java Concepts (Infosys, Feb 2025), Java Essentials (Infosys, Feb 2025). Verification links are on the portfolio.
+- Data Analytics Job Simulation (Deloitte, via Forage, Mar 2026): a virtual job simulation, not employment; practical tasks in data analysis and forensic technology. Python Bootcamp (LetsUpgrade, Mar 2025), Java Concepts (Infosys, Feb 2025), Java Essentials (Infosys, Feb 2025). Verification links are on the portfolio.
 
 BEYOND CODE
 - Organised the Treasure Hunt at #Tech2025, volunteered at #tech events, attended a 3D printing workshop, won 2nd place in the Impetus 2024 carrom tournament.
@@ -64,7 +64,7 @@ const FAQ = [
   [/(skill|stack|tech|language|python|java|c\+\+|sql|tools|framework)/i, 'Languages: Python, Java, C++, SQL, HTML/CSS. Data & ML: NumPy, Pandas, SciPy, PyTorch, scikit-learn, Opacus. Engineering: Git, GitHub Actions, Streamlit, SQLite, pytest, OOP.'],
   [/(leetcode|dsa|coding|problem|algorithm|github|streak)/i, 'Piyush has solved over 100 LeetCode problems and codes most days. The live LeetCode and GitHub activity charts are on the portfolio. LeetCode: https://leetcode.com/u/piyushvedwal/ , GitHub: https://github.com/piyushvedwal'],
   [/(educat|college|universit|study|degree|btech|b\.tech|student|year|graduat|marks|school)/i, 'Piyush is doing a B.Tech in Computer Science & IT (2024-2028) at Ajeenkya DY Patil University, ALTA School of Technology. He is currently in his third year. The university is in Pune, Maharashtra, where he lives while studying.'],
-  [/(certif|course|bootcamp)/i, 'Certifications: Python Bootcamp (LetsUpgrade, Mar 2025), Java Concepts and Java Essentials (Infosys, Feb 2025). Verification links are in the Journey section of the portfolio.'],
+  [/(certif|course|bootcamp)/i, 'Certificates: Data Analytics Job Simulation (Deloitte via Forage, Mar 2026, a virtual job simulation covering data analysis and forensic technology), Python Bootcamp (LetsUpgrade, Mar 2025), and Java Concepts and Java Essentials (Infosys, Feb 2025). Links are in the Journey section of the portfolio.'],
   [/(where|location|city|jaipur|pune|live|living|stay|staying|based|relocat|reside|home)/i, 'Piyush is from Jaipur, Rajasthan, and his family home is there. He currently lives in Pune, Maharashtra, because his university is in Pune.'],
   [/(who|about|yourself|introduc)/i, "Piyush Kumar Vedwal is a third-year B.Tech CS & IT student from Jaipur who currently studies and lives in Pune. He likes to understand how things work and then build them himself: a song recognition engine, a privacy-preserving data generator and a school attendance app. He is looking for software and ML internships in 2026."]
 ];
