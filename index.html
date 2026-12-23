@@ -341,7 +341,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
     <div class="lcs">
       <div><b data-n="101" id="lcSolved">0</b><span>problems solved on LeetCode</span></div>
       <div><b id="lcAct">0</b><span>active days this year</span></div>
-      <div><b id="lcCur">0</b><span>day current streak</span></div>
+      <div><b id="lcCur">0</b><span>active days in the last 30</span></div>
       <div><b id="lcBest">0</b><span>day longest streak</span></div>
     </div>
     <div class="diff" aria-hidden="true"><i id="dfE" style="flex:40"></i><i id="dfM" style="flex:48"></i><i id="dfH" style="flex:6"></i></div>
@@ -359,7 +359,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:
     <div class="lcs">
       <div><b id="ghTot">0</b><span>contributions in the last year</span></div>
       <div><b id="ghAct">0</b><span>active days</span></div>
-      <div><b id="ghCur">0</b><span>day current streak</span></div>
+      <div><b id="ghCur">0</b><span>active days in the last 30</span></div>
       <div><b id="ghBest">0</b><span>day longest streak</span></div>
     </div>
     <div class="hmw"><div class="hm" id="ghm" role="img" aria-label="GitHub contribution calendar for the past year">
@@ -509,7 +509,7 @@ $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundin
       el.className='d l'+lvOf(n)+(el.classList.contains('f')?' f':'');el.dataset.t=label(n,k*DAY)});
     const days=Object.keys(cnt).map(Number).sort((a,b)=>a-b).filter(k=>k*DAY>=start0);
     let best=0,run=0,prev=null;days.forEach(k=>{run=prev!==null&&k===prev+1?run+1:1;best=Math.max(best,run);prev=k});
-    let cur=0,k=Math.floor(today/DAY);if(!cnt[k])k--;while(cnt[k]){cur++;k--}
+    let cur=0;const tk=Math.floor(today/DAY);for(let j=0;j<30;j++)if(cnt[tk-j])cur++; /* active days in the last 30 */
     $('#lcAct').textContent=days.length;$('#lcCur').textContent=cur;$('#lcBest').textContent=best;
     /* solved counter + difficulty split */
     const sb=$('#lcSolved');sb.dataset.n=state.solved;
@@ -578,7 +578,7 @@ $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundin
       el.className='d l'+lvOf(n)+(el.classList.contains('f')?' f':'');el.dataset.t=lab(n,el.dataset.d)});
     let act=0,best=0,run=0,total=0;
     days.forEach(d=>{total+=d.count;if(d.count>0){act++;run++;best=Math.max(best,run)}else run=0});
-    let cur=0,i=days.length-1;if(days[i].count===0)i--;while(i>=0&&days[i].count>0){cur++;i--}
+    let cur=0;days.slice(-30).forEach(d=>{if(d.count>0)cur++}); /* active days in the last 30 */
     $('#ghTot').textContent=total;$('#ghAct').textContent=act;$('#ghCur').textContent=cur;$('#ghBest').textContent=best;
     return total
   }
