@@ -33,6 +33,7 @@
     "convert-binary-number-in-a-linked-list-to-integer",
     "remove-all-adjacent-duplicates-in-string",
     "total-appeal-of-a-string",
-    "bulb-switcher"
+    "bulb-switcher",
+    "minimum-deletions-for-at-most-k-distinct-characters"
   ]
 }
