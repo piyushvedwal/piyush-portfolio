@@ -32,6 +32,7 @@
     "find-numbers-with-even-number-of-digits",
     "convert-binary-number-in-a-linked-list-to-integer",
     "remove-all-adjacent-duplicates-in-string",
-    "total-appeal-of-a-string"
+    "total-appeal-of-a-string",
+    "bulb-switcher"
   ]
 }
