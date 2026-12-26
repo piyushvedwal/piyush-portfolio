@@ -38,6 +38,7 @@
     "bulb-switcher-ii",
     "permutations-ii",
     "combine-two-tables",
-    "toggle-light-bulbs"
+    "toggle-light-bulbs",
+    "reverse-integer"
   ]
 }
