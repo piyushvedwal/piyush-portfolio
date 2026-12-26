@@ -37,6 +37,7 @@
     "minimum-deletions-for-at-most-k-distinct-characters",
     "bulb-switcher-ii",
     "permutations-ii",
-    "combine-two-tables"
+    "combine-two-tables",
+    "toggle-light-bulbs"
   ]
 }
