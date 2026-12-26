@@ -40,6 +40,7 @@
     "combine-two-tables",
     "toggle-light-bulbs",
     "reverse-integer",
-    "longest-common-prefix"
+    "longest-common-prefix",
+    "valid-palindrome"
   ]
 }
