@@ -41,6 +41,7 @@
     "toggle-light-bulbs",
     "reverse-integer",
     "longest-common-prefix",
-    "valid-palindrome"
+    "valid-palindrome",
+    "unique-paths"
   ]
 }
