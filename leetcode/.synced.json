@@ -39,6 +39,7 @@
     "permutations-ii",
     "combine-two-tables",
     "toggle-light-bulbs",
-    "reverse-integer"
+    "reverse-integer",
+    "longest-common-prefix"
   ]
 }
