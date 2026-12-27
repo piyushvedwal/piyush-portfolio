@@ -42,6 +42,7 @@
     "reverse-integer",
     "longest-common-prefix",
     "valid-palindrome",
-    "unique-paths"
+    "unique-paths",
+    "traffic-signal-color"
   ]
 }
