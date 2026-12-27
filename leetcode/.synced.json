@@ -43,6 +43,7 @@
     "longest-common-prefix",
     "valid-palindrome",
     "unique-paths",
-    "traffic-signal-color"
+    "traffic-signal-color",
+    "median-of-two-sorted-arrays"
   ]
 }
