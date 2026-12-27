@@ -6,6 +6,8 @@
 <title>Project | Piyush Vedwal</title>
 <meta name="description" content="Project details from Piyush Vedwal's portfolio.">
 <meta name="theme-color" content="#ffb347">
+<script>/* follow the system light/dark setting before first paint */
+document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';</script>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,7 +87,7 @@ h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.035em;font-weight:600;margin:
   var i=P.findIndex(function(p){return p.slug===slug});
   if(i<0){location.replace('/#work');return}
   var p=P[i],nx=P[(i+1)%P.length];
-  /* theme toggle: this tab only, always starts dark */
+  /* theme follows the system; the button overrides it for this view */
   var tb=document.getElementById('theme');
   function setTheme(t){root.dataset.theme=t;tb.textContent=t==='dark'?'\u263E Dark':'\u2600 Light'}
   tb.onclick=function(){setTheme(root.dataset.theme==='dark'?'light':'dark');applyAccent()};
@@ -103,7 +105,8 @@ h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.035em;font-weight:600;margin:
     while(ratio(t,bg)<4.5&&n<40){t=t.map(function(c,k){return c+(to[k]-c)*.05});n++}
     st.setProperty('--acc-text',r2h(t));
   }
-  setTheme('dark');applyAccent();
+  setTheme(root.dataset.theme);applyAccent();
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change',function(e){if((root.dataset.theme==='light')!==e.matches)tb.click()});
   /* page content */
   document.title=p.name+' | Piyush Vedwal';
   var md=document.querySelector('meta[name=description]');if(md)md.content=p.name+': '+p.line;
