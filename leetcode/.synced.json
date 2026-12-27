@@ -44,6 +44,7 @@
     "valid-palindrome",
     "unique-paths",
     "traffic-signal-color",
-    "median-of-two-sorted-arrays"
+    "median-of-two-sorted-arrays",
+    "zigzag-conversion"
   ]
 }
