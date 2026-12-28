@@ -45,6 +45,7 @@
     "unique-paths",
     "traffic-signal-color",
     "median-of-two-sorted-arrays",
-    "zigzag-conversion"
+    "zigzag-conversion",
+    "minimum-lights-to-illuminate-a-road"
   ]
 }
