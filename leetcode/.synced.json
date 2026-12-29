@@ -46,6 +46,7 @@
     "traffic-signal-color",
     "median-of-two-sorted-arrays",
     "zigzag-conversion",
-    "minimum-lights-to-illuminate-a-road"
+    "minimum-lights-to-illuminate-a-road",
+    "maximum-profit-from-valid-topological-order-in-dag"
   ]
 }
