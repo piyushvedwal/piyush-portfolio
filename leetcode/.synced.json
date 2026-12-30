@@ -47,6 +47,7 @@
     "median-of-two-sorted-arrays",
     "zigzag-conversion",
     "minimum-lights-to-illuminate-a-road",
-    "maximum-profit-from-valid-topological-order-in-dag"
+    "maximum-profit-from-valid-topological-order-in-dag",
+    "kth-distinct-string-in-an-array"
   ]
 }
