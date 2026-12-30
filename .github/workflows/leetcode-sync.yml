@@ -1,6 +1,9 @@
 name: LeetCode to GitHub
 
-# Every ~10 minutes: look for newly accepted LeetCode problems and commit one file per problem.
+# Look for newly accepted LeetCode problems and commit one file per problem.
+# Triggers: an external scheduler (cron-job.org) calls workflow_dispatch every 5 minutes;
+# GitHub's own schedule below is the backup, since it often runs hours late.
+# The access token is stored in the scheduler, never in this repo.
 on:
   schedule:
     - cron: '*/10 * * * *'
