@@ -50,6 +50,7 @@
     "maximum-profit-from-valid-topological-order-in-dag",
     "kth-distinct-string-in-an-array",
     "print-in-order",
-    "find-center-of-star-graph"
+    "find-center-of-star-graph",
+    "substring-with-concatenation-of-all-words"
   ]
 }
