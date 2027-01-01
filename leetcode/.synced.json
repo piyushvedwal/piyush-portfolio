@@ -51,6 +51,7 @@
     "kth-distinct-string-in-an-array",
     "print-in-order",
     "find-center-of-star-graph",
-    "substring-with-concatenation-of-all-words"
+    "substring-with-concatenation-of-all-words",
+    "regular-expression-matching"
   ]
 }
