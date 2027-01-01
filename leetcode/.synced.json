@@ -52,6 +52,7 @@
     "print-in-order",
     "find-center-of-star-graph",
     "substring-with-concatenation-of-all-words",
-    "regular-expression-matching"
+    "regular-expression-matching",
+    "print-zero-even-odd"
   ]
 }
