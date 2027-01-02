@@ -54,6 +54,7 @@
     "substring-with-concatenation-of-all-words",
     "regular-expression-matching",
     "print-zero-even-odd",
-    "second-largest-digit-in-a-string"
+    "second-largest-digit-in-a-string",
+    "permutations"
   ]
 }
