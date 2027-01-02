@@ -11,6 +11,17 @@ const MAIN = `query p($u:String!){
   recentAcSubmissionList(username:$u, limit:20){id title titleSlug timestamp}
 }`;
 
+const YEAR = `query y($u:String!,$y:Int!){matchedUser(username:$u){userCalendar(year:$y){submissionCalendar}}}`;
+
+// ?year=2026 -> only that calendar year's submissions
+async function yearCalendar(year, res) {
+  const j = await gql(YEAR, { u: USER, y: year });
+  const c = j && j.data && j.data.matchedUser && j.data.matchedUser.userCalendar;
+  if (!c) throw new Error('no calendar in response');
+  res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+  res.status(200).json({ username: USER, year, calendar: JSON.parse(c.submissionCalendar || '{}') });
+}
+
 async function gql(query, variables) {
   const r = await fetch('https://leetcode.com/graphql', {
     method: 'POST',
@@ -39,6 +50,8 @@ async function details(slugs) {
 
 module.exports = async (req, res) => {
   try {
+    const year = +new URL(req.url, 'http://x').searchParams.get('year');
+    if (year >= 2015 && year <= new Date().getUTCFullYear() && Number.isInteger(year)) return await yearCalendar(year, res);
     const j = await gql(MAIN, { u: USER });
     const u = j && j.data && j.data.matchedUser;
     if (!u) throw new Error('no user in response');

@@ -4,7 +4,11 @@ const USER = 'piyushvedwal';
 
 module.exports = async (req, res) => {
   try {
-    const r = await fetch('https://github.com/users/' + USER + '/contributions', {
+    // ?year=2026 -> only that calendar year
+    const q = +new URL(req.url, 'http://x').searchParams.get('year');
+    const year = Number.isInteger(q) && q >= 2015 && q <= new Date().getUTCFullYear() ? q : null;
+    const range = year ? `?from=${year}-01-01&to=${year}-12-31` : '';
+    const r = await fetch('https://github.com/users/' + USER + '/contributions' + range, {
       headers: { 'user-agent': 'Mozilla/5.0 (portfolio-sync)', accept: 'text/html' }
     });
     if (!r.ok) throw new Error('github http ' + r.status);
@@ -32,6 +36,7 @@ module.exports = async (req, res) => {
     res.setHeader('Content-Type', 'application/json');
     res.status(200).send(JSON.stringify({
       username: USER,
+      year,
       total: days.reduce((s, d) => s + d.count, 0),
       days,
       fetchedAt: Date.now()
