@@ -53,6 +53,7 @@
     "find-center-of-star-graph",
     "substring-with-concatenation-of-all-words",
     "regular-expression-matching",
-    "print-zero-even-odd"
+    "print-zero-even-odd",
+    "second-largest-digit-in-a-string"
   ]
 }
